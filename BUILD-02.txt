@@ -1,0 +1,1 @@
+V3.1 TEST B02. Upload all application files to a NEW folder training-log-v3-test-b02. Same isolated test storage key as previous test; never reads live V2.9 storage. Cloud sync disabled. Confirm header LB · V3.1 TEST B02. Do not clear site data.
