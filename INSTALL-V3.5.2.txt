@@ -1,0 +1,169 @@
+TRAINING LOG V3.5.2 — LATO & MOBILE LAYOUT UPDATE
+========================================================
+
+This production update builds on V3.5.1 and includes the preceding V3.5 and V3.5.1 release features for earlier production versions. AI and cloud sync remain disabled;
+the existing browser data/storage key trainingLogV1 is preserved.
+This package contains app files only, never your private backup or logs.
+
+INSTALL ON YOUR PHONE
+1. In your existing installed Training Log, open Settings > Export full
+   backup. Keep the JSON privately on your device or Drive. Do NOT upload
+   the JSON to your GitHub repository.
+2. Extract this ZIP and upload index.html and sw.js to the SAME directory
+   in your existing GitHub Pages repository that hosts Training Log.
+3. Keep your manifest.webmanifest, icon-192.png, icon-512.png and old
+   exercise files. The two included legacy SVGs remain for compatibility;
+   the exercise guide now displays the new standardized art.
+4. Wait for GitHub Pages deployment. Open the app while online, close
+   and reopen if needed. The header should say LB · V3.5.2.
+5. Do not uninstall or clear browser data. Service worker cache is
+   training-log-production-v352-01; storage key stays trainingLogV1.
+6. Check Settings > Export full backup and validate the migration before
+   adding significant new data. If you see unexpected results, stop and
+   retain both the original and current backup; do not overwrite either.
+
+WHAT'S NEW IN V3.5.2
+- Lato is the actual default app font: regular headings and field labels,
+  bold emphasis only where appropriate. Regular, bold and italic faces
+  are embedded in index.html and work offline. LATO-LICENSE.txt is
+  supplied for attribution; it does not need to be uploaded for runtime.
+- Numeric inputs (weight, reps, RIR, next weight, nutrition, goals, body
+  and other numbers), dates and short value choices are centered.
+  Short metric cards and session summaries are centered as well.
+- Workout/split names, exercise names, food and other search/name fields,
+  long selections and notes remain left-aligned.
+- Set action buttons have a dedicated row separated from the last set;
+  larger touch targets, a clear gap between buttons and extra space
+  around the group. At 360 px viewport width and below, the buttons
+  wrap into two rows rather than crowding. More room between set boxes.
+- Embedded font faces were decoded and verified as Lato. Button text
+  widths were checked with the actual font for 320, 360, 375, 390,
+  412 and 768 px viewports. All tabs, prior features, and alignment
+  rules passed simulated DOM checks. The full existing backup compared
+  field-for-field equal to the V3.5.1 version; direct older-backup
+  migration also matched. Live testing on Android is still pending.
+
+INCLUDED V3.5.1 FEATURES
+- Four-level technical-difficulty strip: Beginner, Intermediate, Advanced,
+  and Expert. Shown in each workout exercise card and split plan.
+- A full labelled scale and explanation in the exercise form guide;
+  previews update the rating for selected equipment.
+- Workout session header shows the highest technique rating of its
+  exercises (not their average), to make demanding movements visible.
+- Suggested ratings are original Training Log estimates based on setup,
+  coordination, bracing and stability. They are not ACE's actual ratings,
+  not a judgement of your experience, and do not measure workout
+  intensity, load, RIR or progression. Expert is available but not
+  artificially assigned to ordinary lifts.
+- Exercise library > open a movement > select its recorded variation >
+  Technique difficulty rating: slide to select a different level, Save
+  rating. Use default resets to the suggested level. The setting stays
+  with the exact variation, without changing its history.
+- Existing V3.5 backup verified field-for-field identical after upgrade;
+  direct migration from the supplied older backup also matched. All 39
+  existing main exercises have ratings. Simulated DOM checks passed for
+  workouts, split plans, guide display, rating edits/reset and independent
+  equipment variants. Actual Android touch testing remains outstanding.
+
+INCLUDED V3.5 FEATURES
+- Each existing main exercise has an original offline two-position
+  movement diagram, a front/back muscle map, and form & setup guidance.
+  The new visuals are schematic and intentionally consistent.
+- Darker red = primary muscle region; lighter red = secondary;
+  neutral gray = not assigned. These are qualitative target assignments,
+  not measured muscle activation. Deep/overlapping muscles are projected
+  schematically to nearby surface regions and also listed by name.
+- Detailed guidance covers setup, neutral spine and bracing, stance or
+  supported seating, controlled lowering/stretch, contraction and
+  common form mistakes. Crunches and rotation exercises intentionally
+  have different spine mechanics from heavy loaded hinges.
+- Equipment choices are appropriate to the movement: barbell, dumbbell,
+  cable, Smith, machines, bodyweight and assisted variants where suitable.
+  Not every movement has every equipment option.
+- Movement families are consolidated (for example, Bench Press, Shoulder
+  Press and Seated Row); choose equipment, grip width/style, cable height
+  and setup as applicable. The equipment can be previewed in the
+  exercise dashboard without changing your historical records.
+- Historical IDs, plan and draft references, notes, photos, increments,
+  macro data, workouts and body data are retained. Equipment is inferred
+  from explicit historical names/settings only. Some generic exercise
+  names stay Unspecified; review only settings you know. Ambiguous
+  Diverting Lat Pulldown and Hammer Press are retained; check exact
+  machine name/model and split if desired.
+- Same movement's machine, dumbbell, barbell and cable loads are treated
+  as separate exact configurations for last weight, progression, and
+  planned next weight. Analytics includes an equipment filter. Different
+  machines and free-weight loads aren't directly comparable.
+- Old exercise photos are retained in a separate expandable section rather
+  than deleted. The standardized built-in guide is front and center.
+- The chosen Lato font is embedded in the app (with SIL Open Font License).
+
+GUIDANCE SOURCES
+American Council on Exercise, Exercise Library:
+https://www.acefitness.org/resources/everyone/exercise-library/
+Jeff Nippard, Best Scientific Pull Workout:
+https://www.youtube.com/watch?v=KV4D8MQrdhw
+Jeff Nippard, Best Scientific Leg Workout:
+https://www.youtube.com/watch?v=jf9PBwwNAMs
+Strength Level:
+https://strengthlevel.com/strength-standards
+Guides link to specific ACE exercise entries or related movement family
+references where available. Notes are original paraphrases and adaptations
+for the equipment selected. Not all exercise/equipment combinations have
+an exact ACE or Strength Level listing. Strength Level artwork is not
+reproduced or modified; drawings are original. They are not a substitute
+for a qualified trainer or manufacturer-specific setup instructions.
+
+TEST RESULTS (using the supplied backup through December 24)
+- 59 exercise IDs, 17 workouts, 528 recorded sets (336 checked working),
+  238 food entries, 63 food-library entries, 3 body records, 4 progress
+  photos, 4 exercise-photo entries, 17 drafts, 5 plans, and 2 activities
+  retained. All non-library fields compared exactly; all library records
+  kept their historical data, grip, cable height, targets, increments,
+  notes and photos. All exercise IDs remain present.
+- 39 main exercise guides in the actual current library; all also have
+  illustrations. 151 equipment/pose combinations rendered as 302
+  movement/map SVGs without a rendering error. Browser JavaScript syntax
+  checked and simulated-DOM tests pass across all navigation tabs.
+- Old backup, V3.4.1-upgrade, repeat migration, picker, history and exact
+  equipment variant matching validated. The full Android/touch UI has
+  not been tested on a physical device; the local Chromium executable
+  was unavailable for a live browser test.
+
+FUNCTIONAL CHECKLIST
+[ ] Confirm header V3.5.2 and actual Lato font (also test offline).
+[ ] Open workout, confirm names are left aligned; weight, reps, RIR,
+    next weight and short numeric values are centered horizontally.
+[ ] Check the space after the last set and between + Set, Remove last
+    and Rest 90s; each button is distinct and easy to tap. On a narrow
+    viewport the buttons wrap onto separate rows. Confirm set checkbox
+    taps and the button actions still work.
+[ ] Nutrition, goals, body and short-value selectors display centered
+    values, but longer food names, exercise names and notes remain left.
+[ ] Confirm difficulty strip on each exercise in Workout and Split Plans,
+    and highest-rated technique summary on Workout.
+[ ] Tap exercise heading; inspect expanded difficulty rating in guide.
+[ ] Exercise library > set a custom rating for one recorded configuration;
+    save, reopen, verify persistence and confirm other variations stay
+    unchanged. Reset using Use default. 
+[ ] Header V3.5.2, hamburger menu, correct date and split.
+[ ] Existing workouts, meals, library foods, goals, body/weight/photos
+    remain intact (compare to original exported backup).
+[ ] Exercises > search Seated Row > open guide. Verify neutral spine,
+    feet supported toward cable, dark/lighter red muscle map, setup and
+    controlled squeeze/stretch instructions.
+[ ] In the exercise guide preview, select machine vs cable and check
+    the instructions switch without changing a recorded exercise.
+[ ] Open leg press; verify supported pelvis/feet, seat and stop cues.
+[ ] Add Bench Press with Dumbbells, then with Barbell. Verify each has
+    its own weight/reps history; check analytics filter.
+[ ] Add Chest Fly with Cable, low and high settings; verify target
+    changes to upper/lower chest. Select machine; cable height hides.
+[ ] Add Seated Row wide/pronated and narrow/supinated. Verify each
+    matches the correct previous logged variant and planned weight.
+[ ] Check exercise photos remain available under Your photos.
+[ ] Check prior V3.4.1 features: one planned-next weight per exercise,
+    progress-photo zoom, insert after completed sets and move arrows.
+[ ] Verify normal exercise and workout deletion confirmation, nutrition
+    search, Food Library, one-off meals and Goals.
+[ ] Reopen offline, exercise guide pictures and instructions still load.
