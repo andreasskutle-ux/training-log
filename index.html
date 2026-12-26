@@ -170,8 +170,43 @@ select.left-value352,#extraPick,#templateBase{text-align-last:left}
  .set-actions352{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
  .set-actions352>button:last-child{grid-column:1/-1}
 }
-</style></head><body><header><button aria-label="Open menu" onclick="menu(true)">☰</button><h1>TRAINING <span style='color:#77aaff'>LOG</span></h1><small>LB · V3.5.2</small></header><div id="shade" onclick="menu(false)"></div><nav id=nav aria-label="Main navigation"></nav><main id=app></main><script>
-const days=['Pull 1','Push 1','Legs','Pull 2','Push 2'], weekdays=['Mon','Tue','Wed','Thu','Fri'];const seed=[['Barbell Row','Back'],['Lat Pulldown','Back'],['Seated Cable Row','Back'],['Face Pull','Shoulders'],['Barbell Curl','Biceps'],['Hammer Curl','Biceps'],['Barbell Bench Press','Chest'],['Incline Dumbbell Press','Chest'],['Cable Fly','Chest'],['Dumbbell Shoulder Press','Shoulders'],['Lateral Raise','Shoulders'],['Triceps Pushdown','Triceps'],['Barbell Squat','Quads'],['Romanian Deadlift','Hamstrings'],['Leg Press','Quads'],['Leg Curl','Hamstrings'],['Leg Extension','Quads'],['Standing Calf Raise','Calves'],['Pull-Up','Back'],['Chest-Supported Row','Back'],['Single-Arm Cable Row','Back'],['Reverse Pec Deck','Shoulders'],['Preacher Curl','Biceps'],['Incline Dumbbell Curl','Biceps'],['Overhead Press','Shoulders'],['Incline Barbell Press','Chest'],['Machine Chest Press','Chest'],['Cable Lateral Raise','Shoulders'],['Overhead Triceps Extension','Triceps'],['Dips','Triceps'],['Hip Thrust','Glutes'],['Plank','Core'],['Deadlift','Back'],['Bulgarian Split Squat','Quads'],['Cable Crunch','Core']];const initial=()=>({lib:seed.map(([name,muscle],id)=>({id,name,muscle,inc:5,notes:'',photos:[]})),plan:days.map((_,d)=>Array.from({length:6},(_,i)=>({id:d*6+i,n:3,min:i<2?6:10,max:i<2?10:15,w:0}))),logs:[],food:[],body:[],photos:[],goals:{cal:2600,pro:160},drafts:{}});let S;try{S=JSON.parse(localStorage.getItem('trainingLogV1'))||initial()}catch{S=initial()}function save(){try{localStorage.setItem('trainingLogV1',JSON.stringify(S));queueCloud()}catch(e){alert('Storage is full or unavailable. Export a backup before leaving.')}}const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},ex=id=>S.lib.find(x=>x.id==id),num=v=>Number(v)||0,fmt=v=>Math.round(v*10)/10;let tab='Home',day=Math.max(0,Math.min(4,new Date().getDay()-1)),date=today(),filter='',metric='Top weight',mode='Muscle',selected='0',period=90;const tabs=['Home','Workout','Split Plans','Exercises','Analytics','Nutrition','Food Library','Goals','Body','Settings'];function menu(open){$('nav').classList.toggle('open',open);$('shade').classList.toggle('open',open)}function go(t){menu(false);tab=t;render()}function render(){ migrate();ensureSchedule();$('nav').innerHTML='<div class=row><strong>TRAINING LOG</strong><button onclick="menu(false)" aria-label="Close menu">✕</button></div>'+tabs.map(t=>`<button class="${t===tab?'active':''}" onclick="go('${t}')"><span class="navicon">${({Home:"⌂",Workout:"▰","Split Plans":"▦",Exercises:"≡",Analytics:"▥",Nutrition:"♧","Food Library":"▤",Goals:"◎",Body:"♙",Settings:"⚙"})[t]}</span>${t}</button>`).join('');$('app').innerHTML=({Home:home,Workout:workout,Plan:plan,'Split Plans':plan,'Food Library':foodLibraryPage,Exercises:exercises,Analytics:analytics,Nutrition:nutrition,Goals:goalsPage,Body:body,Settings:settings,Schedule:schedule})[tab]()}const btn=(s,code,cls='')=>`<button class="${cls}" onclick="${code}">${s}</button>`,inp=(v,code,attrs='')=>`<input value="${esc(v)}" onchange="${code}" ${attrs}>`,opts=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(n)}</option>`).join(''),sel=(arr,v,code)=>`<select onchange="${code}">${opts(arr,v)}</select>`,dateInput=()=>inp(date,'date=this.value;logEdit=-1;oneOff=false;render()','type=date'),daySelect=()=>sel(days.map((x,i)=>[i,x]),day,'day=+this.value;render()').replace('<select ','<select class="left-value352" ');function home(){let f=S.food.filter(x=>x.date===today()),b=[...S.body].sort((a,b)=>b.date.localeCompare(a.date));return `<h2>Today · ${today()}</h2>${(()=>{let a=scheduled(today());return `<section class="hero"><small>Today’s workout</small><h3>${a.length?a.map(j=>esc(days[j])).join(" · "):"Rest day"}</h3>${a.length?btn("Start workout",`date='${today()}';day=${a[0]};go('Workout')`,"primary"):btn("Add workout",`date='${today()}';go('Schedule')`,"primary")}</section>`})()}<h3>Nutrition</h3>${goalCards(today())}<div class=grid>${[['Body weight',b.length?b[0].w+' lb':'—'],['Sessions logged',S.logs.length]].map(([a,b])=>`<section class="short-stat352"><small>${a}</small><div class=big>${b}</div></section>`).join('')}</div>${calendar()}`}const baseNames=['Pull 1','Push 1','Legs','Pull 2','Push 2'];let weekOffset=0;
+
+/* V3.6 — deliberate breathing room around action rows and mobile editors. */
+#app .goalgrid + .row{margin:18px 0 20px;gap:12px}
+#app .goalgrid + .row button{flex:1 1 135px;min-height:44px}
+#app .reorder-card322 > .grid + .row{margin-top:18px;gap:12px}
+#app textarea + .row,#app .variant-fields34 + button,#app .variant-fields34 + .row{margin-top:16px}
+#app #exerciseLibraryGroups331 details>section>.row{margin:16px 0;gap:12px}
+#app #exerciseLibraryGroups331 details>section>textarea{width:100%;display:block;margin-bottom:16px}
+#app .exercise-options > button,#app .exercise-options > .row{margin-top:14px}
+#app .exercise-picker331 > button{margin-top:12px}
+#app .grid > div{min-width:0}
+#app .grid input{width:100%;margin:0}
+#app .row{row-gap:12px;column-gap:12px}
+#app .exercise-header322>h3{line-height:1.35}
+#app .move-arrows322{gap:8px}
+#app .plan-actions354{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
+#app .plan-actions354 button{flex:1 1 130px;min-height:44px}
+#app .plan-form354 input[type=text],#app .plan-form354 select,#app .week-slot354 select,#app .plan-name354{width:100%;margin:0 0 8px;text-align:left}
+#app .plan-select354{display:grid;gap:12px;margin-bottom:16px}
+#app .plan-select354 select{width:100%;text-align:left}
+#app .checks354{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:8px 0 14px}
+#app .checks354 label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;font-size:14px;cursor:pointer}
+#app .checks354 input{flex:0 0 22px;width:22px;height:22px;margin:0}
+#app .week-slot354{border-top:1px solid var(--line);padding:14px 0}
+#app .week-slot354 h4{margin:0 0 10px;text-align:left}
+#app .week-plan354{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+#app .week-plan354 span{min-width:0;overflow-wrap:anywhere}
+#app .week-plan354 button{flex:0 0 auto;min-width:44px}
+#app .week-slot354 .row select{flex:1 1 130px;margin:0}
+#app .week-slot354 .row button{min-height:44px}
+#app .plan-control354{margin:12px 0 16px}
+#app .plan-control354 summary{font-size:16px;padding:8px 0}
+#app .plan-control354[open]>summary{margin-bottom:14px}
+#app .plan-select354 h3,#app .plan-control354 h3,#app .week-slot354 h4{text-align:left}
+@media(max-width:360px){#app .checks354{grid-template-columns:1fr}#app .plan-actions354 button{flex:1 1 100%}#app .goalgrid + .row button{flex:1 1 100%}}
+</style></head><body><header><button aria-label="Open menu" onclick="menu(true)">☰</button><h1>TRAINING <span style='color:#77aaff'>LOG</span></h1><small>LB · V3.6</small></header><div id="shade" onclick="menu(false)"></div><nav id=nav aria-label="Main navigation"></nav><main id=app></main><script>
+const days=['Pull 1','Push 1','Legs','Pull 2','Push 2'], weekdays=['Mon','Tue','Wed','Thu','Fri'];const seed=[['Barbell Row','Back'],['Lat Pulldown','Back'],['Seated Cable Row','Back'],['Face Pull','Shoulders'],['Barbell Curl','Biceps'],['Hammer Curl','Biceps'],['Barbell Bench Press','Chest'],['Incline Dumbbell Press','Chest'],['Cable Fly','Chest'],['Dumbbell Shoulder Press','Shoulders'],['Lateral Raise','Shoulders'],['Triceps Pushdown','Triceps'],['Barbell Squat','Quads'],['Romanian Deadlift','Hamstrings'],['Leg Press','Quads'],['Leg Curl','Hamstrings'],['Leg Extension','Quads'],['Standing Calf Raise','Calves'],['Pull-Up','Back'],['Chest-Supported Row','Back'],['Single-Arm Cable Row','Back'],['Reverse Pec Deck','Shoulders'],['Preacher Curl','Biceps'],['Incline Dumbbell Curl','Biceps'],['Overhead Press','Shoulders'],['Incline Barbell Press','Chest'],['Machine Chest Press','Chest'],['Cable Lateral Raise','Shoulders'],['Overhead Triceps Extension','Triceps'],['Dips','Triceps'],['Hip Thrust','Glutes'],['Plank','Core'],['Deadlift','Back'],['Bulgarian Split Squat','Quads'],['Cable Crunch','Core']];const initial=()=>({lib:seed.map(([name,muscle],id)=>({id,name,muscle,inc:5,notes:'',photos:[]})),plan:Array.from({length:5},(_,d)=>Array.from({length:6},(_,i)=>({id:d*6+i,n:3,min:i<2?6:10,max:i<2?10:15,w:0}))),logs:[],food:[],body:[],photos:[],goals:{cal:2600,pro:160},drafts:{}});let S;try{S=JSON.parse(localStorage.getItem('trainingLogV1'))||initial()}catch{S=initial()}function save(){try{localStorage.setItem('trainingLogV1',JSON.stringify(S));queueCloud()}catch(e){alert('Storage is full or unavailable. Export a backup before leaving.')}}const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},ex=id=>S.lib.find(x=>x.id==id),num=v=>Number(v)||0,fmt=v=>Math.round(v*10)/10;let tab='Home',day=Math.max(0,Math.min(4,new Date().getDay()-1)),date=today(),filter='',metric='Top weight',mode='Muscle',selected='0',period=90;const tabs=['Home','Workout','Split Plans','Exercises','Analytics','Nutrition','Food Library','Goals','Body','Settings'];function menu(open){$('nav').classList.toggle('open',open);$('shade').classList.toggle('open',open)}function go(t){menu(false);tab=t;render()}function render(){ migrate();ensureSchedule();$('nav').innerHTML='<div class=row><strong>TRAINING LOG</strong><button onclick="menu(false)" aria-label="Close menu">✕</button></div>'+tabs.map(t=>`<button class="${t===tab?'active':''}" onclick="go('${t}')"><span class="navicon">${({Home:"⌂",Workout:"▰","Split Plans":"▦",Exercises:"≡",Analytics:"▥",Nutrition:"♧","Food Library":"▤",Goals:"◎",Body:"♙",Settings:"⚙"})[t]}</span>${t}</button>`).join('');$('app').innerHTML=({Home:home,Workout:workout,Plan:plan,'Split Plans':plan,'Food Library':foodLibraryPage,Exercises:exercises,Analytics:analytics,Nutrition:nutrition,Goals:goalsPage,Body:body,Settings:settings,Schedule:schedule})[tab]()}const btn=(s,code,cls='')=>`<button class="${cls}" onclick="${code}">${s}</button>`,inp=(v,code,attrs='')=>`<input value="${esc(v)}" onchange="${code}" ${attrs}>`,opts=(arr,v)=>arr.map(([k,n])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(n)}</option>`).join(''),sel=(arr,v,code)=>`<select onchange="${code}">${opts(arr,v)}</select>`,dateInput=()=>inp(date,'date=this.value;logEdit=-1;oneOff=false;render()','type=date'),daySelect=()=>sel(planSelectOptions354(tab==='Workout'),day,'day=+this.value;render()').replace('<select ','<select class="left-value352" ');function home(){let f=S.food.filter(x=>x.date===today()),b=[...S.body].sort((a,b)=>b.date.localeCompare(a.date));return `<h2>Today · ${today()}</h2>${(()=>{let a=scheduled(today());return `<section class="hero"><small>Today’s workout</small><h3>${a.length?a.map(j=>esc(days[j])).join(" · "):"Rest day"}</h3>${a.length?btn("Start workout",`date='${today()}';day=${a[0]};go('Workout')`,"primary"):btn("Add workout",`date='${today()}';go('Schedule')`,"primary")}</section>`})()}<h3>Nutrition</h3>${goalCards(today())}<div class=grid>${[['Body weight',b.length?b[0].w+' lb':'—'],['Sessions logged',S.logs.length]].map(([a,b])=>`<section class="short-stat352"><small>${a}</small><div class=big>${b}</div></section>`).join('')}</div>${calendar()}`}const baseNames=['Pull 1','Push 1','Legs','Pull 2','Push 2'];let weekOffset=0;
 const cats=['Push','Pull','Legs'];
 function inferCat(e){if(/deadlift|squat|leg |calf|hip thrust|hamstring|glute|quad/i.test(e.name+' '+e.muscle))return 'Legs';if(/face pull|reverse|rear delt|row|pulldown|pull.up|curl|back|biceps/i.test(e.name+' '+e.muscle))return 'Pull';return 'Push'}
 function planCats(j){S.planCategories ||= {};return S.planCategories[j] ||= (/mix|combo|full/i.test(S.names[j])?cats.slice():/pull/i.test(S.names[j])?['Pull']:/push/i.test(S.names[j])?['Push']:/leg/i.test(S.names[j])?['Legs']:[...new Set((S.plan[j]||[]).map(p=>ex(p.id)?.category).filter(Boolean))].length?[...new Set(S.plan[j].map(p=>ex(p.id)?.category).filter(Boolean))]:cats.slice())}
@@ -770,13 +805,13 @@ function groupList34(list,row){return catalogGroups34(list).map(g=>'<div class="
 function configLabel34(e){let f=flags34(e);return [f.width?e.gripWidth34||'Unspecified':'',f.style?e.grip||'Unspecified':'',f.height?e.cableHeight34||'Unspecified':'',e.machineSetting,e.customVariant34].filter(Boolean).join(' · ')||'Standard'}
 function variantFields34(e,prefix,defaults=false){
  let f=flags34(e),v=defaults?{gripWidth34:'',grip:'',cableHeight34:'',machineSetting:'',customVariant34:''}:e;
- const field=(key,label,choices)=>'<label for="'+prefix+key+'">'+label+'</label><select id="'+prefix+key+'">'+opts([['','Choose '+label.toLowerCase()],...choices.map(x=>[x,x])],v[key]||'')+'</select>';
- return '<div class="variant-fields34">'+(f.width?field('gripWidth34','Grip width',widths34):'')+(f.style?field('grip','Grip style',styles34):'')+(f.height?field('cableHeight34','Cable height',heights34):'')+(f.setup?'<label for="'+prefix+'machineSetting">Machine / setup setting (optional)</label><input id="'+prefix+'machineSetting" list="'+prefix+'KnownSetup341" value="'+esc(v.machineSetting||'')+'" placeholder="Optional"><datalist id="'+prefix+'KnownSetup341">'+[...new Set(familyMembers34(e).map(x=>clean34(x.machineSetting)).filter(Boolean))].sort(alpha34).map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist>':'')+(e.customVariant34?'<label>Existing custom variation</label><input id="'+prefix+'customVariant34" value="'+esc(v.customVariant34||'')+'" placeholder="Optional">':'')+'</div>'
+ const field=(key,label,choices)=>'<label for="'+prefix+key+'">'+label+'</label><select id="'+prefix+key+'">'+opts(choices.map(x=>[x,x==='Unspecified'?'Choose '+label.toLowerCase()+' (optional)':x]),v[key]||'Unspecified')+'</select>';
+ return '<div class="variant-fields34">'+(f.width?field('gripWidth34','Grip width',widths34):'')+(f.style?field('grip','Grip style',styles34):'')+(f.height?field('cableHeight34','Cable height',heights34):'')+(f.setup?'<label for="'+prefix+'machineSetting">Machine / setup setting (optional)</label><input id="'+prefix+'machineSetting" list="'+prefix+'KnownSetup341" value="'+esc(key34(v.machineSetting)==='unspecified'?'':v.machineSetting||'')+'" placeholder="Optional"><datalist id="'+prefix+'KnownSetup341">'+[...new Set(familyMembers34(e).map(x=>clean34(x.machineSetting)).filter(x=>x&&key34(x)!=='unspecified'))].sort(alpha34).map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist>':'')+(e.customVariant34?'<label>Existing custom variation</label><input id="'+prefix+'customVariant34" value="'+esc(key34(v.customVariant34)==='unspecified'?'':v.customVariant34||'')+'" placeholder="Optional">':'')+'</div>'
 }
 function readVariant34(e,prefix,requireChoice=true){
  let f=flags34(e),v={...e};
  for(const [k,flag,choices] of [['gripWidth34','width',widths34],['grip','style',styles34],['cableHeight34','height',heights34]]){
-  const el=$(prefix+k);if(f[flag]){let val=el?.value;if(!choices.includes(val)){if(requireChoice){alert('Choose '+(flag==='width'?'a grip width':flag==='style'?'a grip style':'a cable height')+' (or Unspecified).');return null}val=e[k]||'Unspecified'}v[k]=val}else v[k]='Unspecified';
+  const el=$(prefix+k);if(f[flag]){let val=el?.value;if(val==='')val='Unspecified';if(!choices.includes(val)){if(requireChoice&&el){alert('Choose a listed option or leave the field blank.');return null}val=e[k]||'Unspecified'}v[k]=val}else v[k]='Unspecified';
  }
  v.machineSetting=f.setup?clean34($(prefix+'machineSetting')?.value??e.machineSetting):'';
  v.customVariant34=clean34($(prefix+'customVariant34')?.value??e.customVariant34);
@@ -799,12 +834,12 @@ function resolveVariant34(e,v){
  n.family=n.mainName34;n.name=displayName34(n);normalizeExercise33(n,false);S.lib.push(n);return n
 }
 // Searchable grouped picker with a real right-aligned muscle tag (native selects cannot style option text).
-function pickerCandidates34(id,q=''){const allowed=id==='planExercise'?planCats(day):cats;return sorted34(catalog34().filter(e=>allowed.includes(exerciseCategory331(e))&&match34(e,q)))}
+function pickerCandidates34(id,q=''){return sorted34(catalog34().filter(e=>(id!=='planExercise'||planAllows354(e,day))&&match34(e,q)))}
 function pickerRows34(id,list){return groupList34(list,e=>'<button type="button" class="picker-row34" data-pick34="'+esc(e.id)+'" onclick="pickMain34(\''+id+'\','+Number(e.id)+')" aria-pressed="false">'+rowLabel34(e)+'</button>')||'<p class="muted">No matching exercises.</p>'}
 exercisePicker331=function(id,action,label){let list=pickerCandidates34(id);return '<div class="exercise-picker331"><label for="'+id+'Search331">Search exercises</label><input id="'+id+'Search331" type="search" autocomplete="off" placeholder="Name, muscle or split group" oninput="searchMain34(\''+id+'\',this.value)"><input type="hidden" id="'+id+'" value=""><details id="'+id+'Picker34" class="picker34" open><summary id="'+id+'Selected34">Select an exercise</summary><div class="picker-list34" id="'+id+'List34">'+pickerRows34(id,list)+'</div></details><div id="'+id+'Variant34"></div><button id="'+id+'Add331" type="button" onclick="'+action+'" disabled>'+esc(label)+'</button><small id="'+id+'Count331" role="status" class="muted">'+list.length+' exercises available</small></div>'}
 function pickMain34(id,exerciseId){let e=ex(exerciseId);if(!e||e.archived)return;$(id).value=String(exerciseId);$(id+'Selected34').innerHTML=rowLabel34(e);$(id+'Variant34').innerHTML=variantFields34(e,id+'Variant34',true);let add=$(id+'Add331');if(add)add.disabled=false;$(id+'Picker34').open=false;for(let b of $(id+'List34').querySelectorAll('[data-pick34]'))b.setAttribute('aria-pressed',String(b.dataset.pick34)===String(exerciseId)?'true':'false')}
 function searchMain34(id,q){let list=pickerCandidates34(id,q),old=$(id).value;$(id+'List34').innerHTML=pickerRows34(id,list);$(id+'Count331').textContent=list.length+' exercises available';$(id+'Picker34').open=true;if(!list.some(e=>String(e.id)===old)){$(id).value='';$(id+'Selected34').textContent='Select an exercise';$(id+'Variant34').innerHTML='';$(id+'Add331').disabled=true}}
-function selectedVariant34(id){const raw=$(id)?.value;if(raw===''||raw==null)return null;const e=ex(raw);if(!e||e.archived)return null;if(id==='planExercise'&&!planCats(day).includes(exerciseCategory331(e)))return null;const v=readVariant34(e,id+'Variant34');return v?resolveVariant34(e,v):null}
+function selectedVariant34(id){const raw=$(id)?.value;if(raw===''||raw==null)return null;const e=ex(raw);if(!e||e.archived)return null;if(id==='planExercise'&&!planAllows354(e,day))return null;const v=readVariant34(e,id+'Variant34');return v?resolveVariant34(e,v):null}
 function freshSessionItem34(id){return {id,n:3,min:8,max:12,w:0,sets:Array.from({length:3},()=>({w:0,r:8,rir:'',done:false,warm:false}))}}
 addSessionExercise=function(){let e=selectedVariant34('sessionExercise');if(!e)return;let items=draft().items,i=sessionInsertionIndex322(items);items.splice(i,0,freshSessionItem34(e.id));draft();save();render();followExercise322('session',i,null,0,false)}
 addPlan=function(){let e=selectedVariant34('planExercise');if(!e)return;S.plan[day].push({id:e.id,n:3,min:8,max:12,w:0});save();render()}
@@ -815,19 +850,18 @@ let editingMain34=null;
 function flagsFields34(e,prefix){let f=e?flags34(e):{width:false,style:false,height:false,setup:false};return '<div class="variant-flags34">'+[['width','Grip width'],['style','Grip style'],['height','Cable height'],['setup','Machine / setup']].map(([k,label])=>'<label><input type="checkbox" id="'+prefix+k+'" '+(f[k]?'checked':'')+'> '+label+'</label>').join('')+'</div>'}
 function readFlags34(prefix){return Object.fromEntries(['width','style','height','setup'].map(k=>[k,!!$(prefix+k)?.checked]))}
 function libraryRow34(rep){
- let all=familyMembers34(rep),active=all.filter(x=>!x.archived),e=all.find(x=>String(x.id)===String(editId))||rep,open=editingMain34===mainKey34(rep)||all.some(x=>x.id===editId),choices=all.map(x=>[x.id,configLabel34(x)+(x.archived?' (archived)':'')+(all.filter(y=>tuple34(y)===tuple34(x)).length>1?' · record '+x.id:'')]);
- return '<details data-library-exercise="'+esc(rep.id)+'" '+(match34(rep,filter)?'':'hidden')+' '+(open?'open':'')+'><summary class="catalog-summary34">'+rowLabel34(rep)+(active.length?'':' <small>(Archived)</small>')+'</summary><section><label>Main exercise name</label><input id="name'+e.id+'" value="'+esc(rep.mainName34)+'"><label>Main muscle group</label>'+muscleGroupSelect33('muscle'+e.id,rep.muscle)+'<label>Training category</label><select id="cat'+e.id+'">'+opts(cats.map(c=>[c,c]),rep.category)+'</select><label>Available variation fields</label>'+flagsFields34(rep,'flags34'+e.id)+'<small>Used when adding this exercise to a workout. Previously recorded configurations remain intact.</small>'+(all.length>1||configLabel34(e)!=='Standard'?'<label>Existing variation settings</label><select onchange="editId=+this.value;editingMain34=mainKey34(ex(editId));render()">'+opts(choices,e.id)+'</select>':'')+muscleField33('primary'+e.id,'Primary targeted muscles',e.primary)+muscleField33('secondary'+e.id,'Secondary targeted muscles',e.secondary)+'<label>Weight increment (lb)</label><input id="inc'+e.id+'" type="number" min="0" step=".5" value="'+esc(e.inc)+'"><label>Form / setup notes</label><textarea id="notes'+e.id+'">'+esc(e.notes)+'</textarea><div class="row">'+btn('Save changes','editMain34('+e.id+')','primary')+btn('Open exercise dashboard','exercisePopup('+e.id+')')+'</div>'+photoUI(e.photos||[],'ex'+e.id)+'<div class="row">'+(active.length?btn('Archive exercise','archiveMain34('+rep.id+')','danger'):btn('Restore exercise','restoreMain34('+rep.id+')'))+btn('Delete permanently','deleteMain34('+rep.id+')','danger')+'</div>'+(active.length?'<details><summary>Add to recurring workout</summary><label>Split plan</label><select id="target34'+e.id+'">'+opts(days.map((n,i)=>[i,n]).filter(([i])=>planCats(i).includes(rep.category)),day)+'</select>'+variantFields34(rep,'libAdd34'+e.id,true)+btn('Add to workout','addMainToTemplate34('+rep.id+','+e.id+')')+'</details>':'')+'</section></details>'
+ let all=familyMembers34(rep),active=all.filter(x=>!x.archived),e=all.find(x=>String(x.id)===String(editId))||rep,open=editingMain34===mainKey34(rep)||all.some(x=>x.id===editId),choices=all.map(x=>[x.id,(configLabel34(x)||catalogName36(x))+(x.archived?' (archived)':'')+(all.filter(y=>tuple34(y)===tuple34(x)).length>1?' · record '+x.id:'')]);
+ return '<details data-library-exercise="'+esc(rep.id)+'" '+(match34(rep,filter)?'':'hidden')+' '+(open?'open':'')+'><summary class="catalog-summary34">'+rowLabel34(rep)+(active.length?'':' <small>(Archived)</small>')+'</summary><section><label>Exercise name</label><input id="name'+e.id+'" value="'+esc(catalogName36(rep))+'"><label>Main muscle group</label>'+muscleGroupSelect33('muscle'+e.id,rep.muscle)+'<label>Training category</label><select id="cat'+e.id+'">'+opts(cats.map(c=>[c,c]),rep.category)+'</select><label>Available grip fields</label>'+flagsFields34(rep,'flags34'+e.id)+'<small>Used when adding this exercise to a workout. Equipment and setup are fixed for this exercise. Previously recorded configurations remain intact.</small>'+(all.length>1||!!configLabel34(e)?'<label>Recorded grip settings</label><select onchange="editId=+this.value;editingMain34=mainKey34(ex(editId));render()">'+opts(choices,e.id)+'</select>':'')+muscleField33('primary'+e.id,'Primary targeted muscles',e.primary)+muscleField33('secondary'+e.id,'Secondary targeted muscles',e.secondary)+'<label>Weight increment (lb)</label><input id="inc'+e.id+'" type="number" min="0" step=".5" value="'+esc(e.inc)+'"><label>Form / setup notes</label><textarea id="notes'+e.id+'">'+esc(e.notes)+'</textarea><div class="row">'+btn('Save changes','editMain34('+e.id+')','primary')+btn('Open exercise dashboard','exercisePopup('+e.id+')')+'</div>'+photoUI(e.photos||[],'ex'+e.id)+'<div class="row">'+(active.length?btn('Archive exercise','archiveMain34('+rep.id+')','danger'):btn('Restore exercise','restoreMain34('+rep.id+')'))+btn('Delete permanently','deleteMain34('+rep.id+')','danger')+'</div>'+(active.length?'<details><summary>Add to recurring workout</summary><label>Split plan</label><select id="target34'+e.id+'">'+opts(activePlans354().filter(([i])=>planAllows354(rep,i)),day)+'</select>'+variantFields34(rep,'libAdd34'+e.id,true)+btn('Add to workout','addMainToTemplate34('+rep.id+','+e.id+')')+'</details>':'')+'</section></details>'
 }
-exercises=function(){let list=sorted34(catalog34(showArchived));return '<h2>Exercises</h2><p class="muted">Main exercises are listed once. Choose grip and setup when adding to a workout.</p><label for="exerciseLibrarySearch331">Search exercises</label><input id="exerciseLibrarySearch331" class="exercise-library-search331" type="search" autocomplete="off" value="'+esc(filter)+'" placeholder="Name, muscle or split group" oninput="filterLibrary331(this.value)"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;render()"> Show removed exercises</label><div id="exerciseLibraryGroups331">'+catalogGroups34(list).map(g=>'<div class="split-list34" data-library-group '+(g.items.some(e=>match34(e,filter))?'':'hidden')+'><h3>'+esc(g.category)+'</h3>'+g.items.map(libraryRow34).join('')+'</div>').join('')+'<p id="exerciseLibraryEmpty331" class="muted" '+(list.some(e=>match34(e,filter))?'hidden':'')+'>No matching exercises.</p></div><details class="new-exercise34"><summary>Add exercise</summary><section><label>Main exercise name</label><input id="en" placeholder="Exercise name"><label>Main muscle group</label>'+muscleGroupSelect33('em')+muscleField33('newPrimary33','Primary targeted muscles')+muscleField33('newSecondary33','Secondary targeted muscles')+'<label>Training category</label><select id="ec">'+opts(cats.map(c=>[c,c]),'Push')+'</select><label>Additional variation fields (optional)</label>'+flagsFields34(null,'newFlags34')+'<small>Common grip and setup options are enabled automatically based on the exercise name.</small>'+btn('Add exercise','newEx()','primary')+'</section></details>'}
+exercises=function(){let list=sorted34(catalog34(showArchived));return '<h2>Exercises</h2><p class="muted">Main exercises are listed once. Choose grip and setup when adding to a workout.</p><label for="exerciseLibrarySearch331">Search exercises</label><input id="exerciseLibrarySearch331" class="exercise-library-search331" type="search" autocomplete="off" value="'+esc(filter)+'" placeholder="Name, muscle or split group" oninput="filterLibrary331(this.value)"><label><input type="checkbox" '+(showArchived?'checked':'')+' onchange="showArchived=this.checked;render()"> Show removed exercises</label><div id="exerciseLibraryGroups331">'+catalogGroups34(list).map(g=>'<div class="split-list34" data-library-group '+(g.items.some(e=>match34(e,filter))?'':'hidden')+'><h3>'+esc(g.category)+'</h3>'+g.items.map(libraryRow34).join('')+'</div>').join('')+'<p id="exerciseLibraryEmpty331" class="muted" '+(list.some(e=>match34(e,filter))?'hidden':'')+'>No matching exercises.</p></div><details class="new-exercise34"><summary>Add exercise</summary><section><label>Main exercise name</label><input id="en" placeholder="Exercise name"><label>Main muscle group</label>'+muscleGroupSelect33('em')+muscleField33('newPrimary33','Primary targeted muscles')+muscleField33('newSecondary33','Secondary targeted muscles')+'<label>Training category</label><select id="ec">'+opts(cats.map(c=>[c,c]),'Push')+'</select><label>Grip options (optional)</label>'+flagsFields34(null,'newFlags34')+'<small>Common grip options are enabled automatically based on the exercise name.</small>'+btn('Add exercise','newEx()','primary')+'</section></details>'}
 filterLibrary331=function(q){filter=q;let root=$('exerciseLibraryGroups331');if(!root)return;for(let row of root.querySelectorAll('[data-library-exercise]')){let e=ex(row.dataset.libraryExercise);row.hidden=!e||!match34(e,q)}let any=false;for(let group of root.querySelectorAll('[data-library-group]')){group.hidden=![...group.querySelectorAll('[data-library-exercise]')].some(row=>!row.hidden);if(!group.hidden)any=true}$('exerciseLibraryEmpty331').hidden=any}
-newEx=function(){let name=clean34($('en').value),muscle=$('em').value;if(!name||!muscle)return alert('Enter a name and choose a main muscle group.');let e={id:nextId34(),name,muscle,category:$('ec').value,inc:5,notes:'',photos:[],primary:$('newPrimary33').value.trim(),secondary:$('newSecondary33').value.trim()};normalizeExercise33(e,true);normalize34(e);if(catalog34(true).some(x=>mainKey34(x)===key34(aliases35[key34(e.mainName34)]?.[0]||e.mainName34)))return alert('This main exercise already exists. Select its grip or setup when adding it to a workout.');let f=readFlags34('newFlags34');for(let k in f)if(f[k])e.variantFlags34[k]=true;e.name=displayName34(e);S.lib.push(e);filter='';editId=e.id;editingMain34=mainKey34(e);save();render()}
-function editMain34(id){let e=ex(id),all=familyMembers34(e),name=clean34($('name'+id).value),muscle=$('muscle'+id).value,inc=Number($('inc'+id).value),category=$('cat'+id).value,f=readFlags34('flags34'+id);if(!name||!muscle||!Number.isFinite(inc)||inc<0)return alert('Enter a name, group and valid increment.');let canonical=mainNameFrom34({name});if(S.lib.some(x=>!all.includes(x)&&mainKey34(x)===key34(canonical)))return alert('A main exercise with that name already exists.'); // Never merge distinct IDs or silently disable recorded dimensions.
- for(const x of all){const old=flags34(x);f.width ||= old.width&&x.gripWidth34!=='Unspecified';f.style ||= old.style&&x.grip!=='Unspecified';f.height ||= old.height&&x.cableHeight34!=='Unspecified';f.setup ||= !!x.machineSetting;}for(let x of all){x.variantFlags34={...f};x.mainName34=canonical;x.family=canonical;x.category=category;x.muscle=muscle;x.name=displayName34(x)}
+newEx=function(){let name=clean34($('en').value),muscle=$('em').value;if(!name||!muscle)return alert('Enter a name and choose a main muscle group.');let e={id:nextId34(),name,muscle,category:$('ec').value,inc:5,notes:'',photos:[],primary:$('newPrimary33').value.trim(),secondary:$('newSecondary33').value.trim()};normalizeExercise33(e,true);normalize34(e);normalizeEquipment35(e);if(catalog34(true).some(x=>mainKey34(x)===mainKey34(e)||key34(catalogName36(x))===key34(catalogName36(e))))return alert('This exercise already exists. Select its grip when adding it to a workout.');let f=readFlags34('newFlags34');for(let k in f)if(f[k])e.variantFlags34[k]=true;e.name=displayName34(e);S.lib.push(e);filter='';editId=e.id;editingMain34=mainKey34(e);save();render()}
+function editMain34(id){let e=ex(id),all=familyMembers34(e),name=clean34($('name'+id).value),muscle=$('muscle'+id).value,inc=Number($('inc'+id).value),category=$('cat'+id).value,f=readFlags34('flags34'+id);if(!name||!muscle||!Number.isFinite(inc)||inc<0)return alert('Enter a name, group and valid increment.');if(S.lib.some(x=>!all.includes(x)&&key34(catalogName36(x))===key34(name)))return alert('An exercise with that name already exists.');let renamed=name!==catalogName36(e);for(const x of all){const old=flags34(x);f.width ||= old.width&&known36(x.gripWidth34);f.style ||= old.style&&known36(x.grip);}for(let x of all){if(renamed)x.displayTitle36=name;x.variantFlags34={...flags34(x),...f};x.category=category;x.muscle=muscle;x.name=displayName34(x)}
  Object.assign(e,{inc,primary:$('primary'+id).value.trim(),secondary:$('secondary'+id).value.trim(),notes:$('notes'+id).value});normalizeExercise33(e,false);editId=id;editingMain34=mainKey34(e);save();render()}
-function archiveMain34(id){let e=ex(id),all=familyMembers34(e),ids=new Set(all.map(x=>x.id));if(!confirm('Archive this main exercise and its variations from future plans? All saved workouts and drafts remain.'))return;all.forEach(x=>x.archived=true);S.plan=S.plan.map(p=>p.filter(x=>!ids.has(x.id)));editId=null;editingMain34=null;save();render()}
+function archiveMain34(id){let e=ex(id),all=familyMembers34(e),ids=new Set(all.map(x=>x.id));if(!confirm('Archive this exercise and its grip variations from future plans? All saved workouts and drafts remain.'))return;all.forEach(x=>x.archived=true);S.plan=S.plan.map(p=>p.filter(x=>!ids.has(x.id)));editId=null;editingMain34=null;save();render()}
 function restoreMain34(id){familyMembers34(ex(id)).forEach(x=>x.archived=false);save();render()}
-function deleteMain34(id){let all=familyMembers34(ex(id)),ids=new Set(all.map(x=>String(x.id)));if([...S.logs,...Object.values(S.drafts)].some(l=>l.items.some(p=>ids.has(String(p.id)))))return alert('This exercise has saved sets or drafts. Archive it to preserve history.');if(!confirm('Permanently delete this main exercise, its variations, photos and future plan entries?'))return;S.lib=S.lib.filter(x=>!ids.has(String(x.id)));S.plan=S.plan.map(p=>p.filter(x=>!ids.has(String(x.id))));editId=null;editingMain34=null;save();render()}
-function addMainToTemplate34(repId,edit){let e=ex(repId),j=Number($('target34'+edit).value);if(!S.plan[j]||!planCats(j).includes(exerciseCategory331(e)))return alert('Choose a compatible split plan.');let v=readVariant34(e,'libAdd34'+edit);if(!v)return;let n=resolveVariant34(e,v);if(S.plan[j].some(p=>sameVariation34(p.id,n.id)))return alert('That variation is already in this workout.');S.plan[j].push({id:n.id,n:3,min:8,max:12,w:0});save();alert('Added to '+days[j]);render()}
+function deleteMain34(id){let all=familyMembers34(ex(id)),ids=new Set(all.map(x=>String(x.id)));if([...S.logs,...Object.values(S.drafts)].some(l=>l.items.some(p=>ids.has(String(p.id)))))return alert('This exercise has saved sets or drafts. Archive it to preserve history.');if(!confirm('Permanently delete this exercise, its grip variations, photos and future plan entries?'))return;S.lib=S.lib.filter(x=>!ids.has(String(x.id)));S.plan=S.plan.map(p=>p.filter(x=>!ids.has(String(x.id))));editId=null;editingMain34=null;save();render()}
+function addMainToTemplate34(repId,edit){let e=ex(repId),j=Number($('target34'+edit).value);if(!planAllows354(e,j))return alert('Choose a compatible split plan.');let v=readVariant34(e,'libAdd34'+edit);if(!v)return;let n=resolveVariant34(e,v);if(S.plan[j].some(p=>sameVariation34(p.id,n.id)))return alert('That variation is already in this workout.');S.plan[j].push({id:n.id,n:3,min:8,max:12,w:0});save();alert('Added to '+days[j]);render()}
 // Aggregate duplicate historical IDs only for identical configurations; never mix width, style, cable height or setting.
 last=function(id){return S.logs.filter(l=>l.date<date).sort((a,b)=>b.date.localeCompare(a.date)).flatMap(l=>l.items.filter(x=>sameVariation34(x.id,id))).find(x=>x.sets.some(s=>s.done&&!s.warm))}
 priorCompleted32=function(id){let current=S.logs.find(l=>l.date===date&&l.day===day),rows=S.logs.map((l,i)=>({l,i})).filter(({l})=>l.date<date||l.date===date&&l.day!==day&&(!current||l.savedAt32&&current.savedAt32&&l.savedAt32<current.savedAt32)).sort((a,b)=>b.l.date.localeCompare(a.l.date)||(b.l.savedAt32||0)-(a.l.savedAt32||0)||b.i-a.i);for(let {l} of rows){let item=l.items.find(x=>sameVariation34(x.id,id)&&x.sets.some(s=>s.done&&!s.warm));if(item)return item}return null}
@@ -836,16 +870,17 @@ function resetVariantFilters34(){widthFilter34=styleFilter34=heightFilter34=sett
 function analyticsExercise34(){
  const choices=sorted34(catalog34(true));let rep=ex(selected);if(!rep||!choices.some(e=>mainKey34(e)===mainKey34(rep)))rep=choices[0];if(!rep)return '<h2>Analytics</h2><p>No exercises.</p>';
  const es=familyMembers34(rep),f=flags34(rep),vals=(k)=>[...new Set(es.map(x=>x[k]||'Unspecified'))].sort(alpha34),filter=(v,opts)=>opts.includes(v)?v:'All';
- widthFilter34=filter(widthFilter34,vals('gripWidth34'));styleFilter34=filter(styleFilter34,vals('grip'));heightFilter34=filter(heightFilter34,vals('cableHeight34'));settingFilter34=filter(settingFilter34,vals('machineSetting'));customFilter34=filter(customFilter34,vals('customVariant34'));equipmentFilter35=filter(equipmentFilter35,vals('equipment35'));const ids=new Set(es.filter(x=>(equipmentFilter35==='All'||equipment35(x)===equipmentFilter35)&&(widthFilter34==='All'||x.gripWidth34===widthFilter34)&&(styleFilter34==='All'||x.grip===styleFilter34)&&(heightFilter34==='All'||x.cableHeight34===heightFilter34)&&(settingFilter34==='All'||(x.machineSetting||'Unspecified')===settingFilter34)&&(customFilter34==='All'||(x.customVariant34||'Unspecified')===customFilter34)).map(x=>String(x.id)));
+ widthFilter34=filter(widthFilter34,vals('gripWidth34'));styleFilter34=filter(styleFilter34,vals('grip'));
+ const ids=new Set(es.filter(x=>(widthFilter34==='All'||(x.gripWidth34||'Unspecified')===widthFilter34)&&(styleFilter34==='All'||(x.grip||'Unspecified')===styleFilter34)).map(x=>String(x.id)));
  let cutoff=period>=36500?'0000-01-01':dateShift(today(),-Math.max(0,period-1)),rows=S.logs.filter(l=>l.date>=cutoff&&l.date<=today()).map(l=>[l.date,l.items.filter(p=>ids.has(String(p.id))).flatMap(p=>p.sets.filter(s=>s.done&&!s.warm))]).filter(x=>x[1].length);
  const allowed=['Top weight','Estimated 1RM','Volume','Working sets','Reps','Average RIR'];if(!allowed.includes(metric))metric='Top weight';
  const data=rows.map(([d,ss])=>{let rir=ss.filter(s=>s.rir!==''&&s.rir!=null);return[d,metric==='Volume'?ss.reduce((a,s)=>a+num(s.w)*num(s.r),0):metric==='Working sets'?ss.length:metric==='Reps'?ss.reduce((a,s)=>a+num(s.r),0):metric==='Average RIR'?rir.length?rir.reduce((a,s)=>a+num(s.rir),0)/rir.length:null:metric==='Estimated 1RM'?Math.max(...ss.map(s=>num(s.w)*(1+num(s.r)/30))):Math.max(...ss.map(s=>num(s.w)))]}).filter(x=>x[1]!=null).sort((a,b)=>a[0].localeCompare(b[0]));
- const selectFilter=(label,k,v,variable)=>'<label>'+label+'</label>'+sel([['All','All'],...vals(k).map(x=>[x,x])],v,variable+'=this.value;render()');
+ const selectFilter=(label,k,v,variable)=>'<label>'+label+'</label>'+sel([['All','All'],...vals(k).map(x=>[x,x==='Unspecified'?'Not recorded':x])],v,variable+'=this.value;render()');
  const targets=es.filter(x=>ids.has(String(x.id))),prim=[...new Set(targets.map(x=>x.primary||'Not assigned'))],sec=[...new Set(targets.map(x=>x.secondary||'None assigned'))];
- return '<h2>Analytics</h2><section><div class="row">'+sel([['Exercise','Exercise'],['Muscle','Muscle group'],['Individual','Targeted muscle'],['Split','Split plan']],mode,"mode=this.value;selected='';resetVariantFilters34();metric='Top weight';render()")+sel([[7,'7 days'],[30,'30 days'],[90,'90 days'],[365,'1 year'],[36500,'All time']],period,'period=+this.value;render()')+'</div><label>Main exercise</label>'+sel(choices.map(e=>[e.id,e.mainName34]),rep.id,"selected=this.value;resetVariantFilters34();render()")+selectFilter('Equipment / variation','equipment35',equipmentFilter35,'equipmentFilter35')+(f.width?selectFilter('Grip width','gripWidth34',widthFilter34,'widthFilter34'):'')+(f.style?selectFilter('Grip style','grip',styleFilter34,'styleFilter34'):'')+(f.height?selectFilter('Cable height','cableHeight34',heightFilter34,'heightFilter34'):'')+(f.setup&&vals('machineSetting').some(x=>x!=='Unspecified')?selectFilter('Machine / setup','machineSetting',settingFilter34,'settingFilter34'):'')+(vals('customVariant34').some(x=>x!=='Unspecified')?selectFilter('Custom variation','customVariant34',customFilter34,'customFilter34'):'')+(equipmentFilter35==='All'&&vals('equipment35').length>1?'<small>Different equipment loads are not directly comparable. Select a specific equipment variation for weight progression.</small>':'')+'<label>Metric</label>'+sel(allowed.map(x=>[x,x]),metric,'metric=this.value;render()')+'<p>Main group: '+esc(rep.muscle)+'</p><p>Primary: '+esc(prim.join(' / ')||'No matching variations')+'</p><p>Secondary: '+esc(sec.join(' / ')||'No matching variations')+'</p><h3>'+rows.length+' completed workouts</h3>'+chart(data,metric==='Top weight'||metric==='Estimated 1RM'?'lb':metric==='Volume'?'lb-reps':metric)+'</section>'+energyAnalytics()+muscleHistory33()
+ return '<h2>Analytics</h2><section><div class="row">'+sel([['Exercise','Exercise'],['Muscle','Muscle group'],['Individual','Targeted muscle'],['Split','Split plan']],mode,"mode=this.value;selected='';resetVariantFilters34();metric='Top weight';render()")+sel([[7,'7 days'],[30,'30 days'],[90,'90 days'],[365,'1 year'],[36500,'All time']],period,'period=+this.value;render()')+ '</div><label>Exercise</label>'+sel(choices.map(e=>[e.id,catalogName36(e)]),rep.id,"selected=this.value;resetVariantFilters34();render()")+(f.width?selectFilter('Grip width','gripWidth34',widthFilter34,'widthFilter34'):'')+(f.style?selectFilter('Grip style','grip',styleFilter34,'styleFilter34'):'')+'<label>Metric</label>'+sel(allowed.map(x=>[x,x]),metric,'metric=this.value;render()')+'<p>Main group: '+esc(rep.muscle)+'</p><p>Primary: '+esc(prim.join(' / ')||'No matching variations')+'</p><p>Secondary: '+esc(sec.join(' / ')||'No matching variations')+'</p><h3>'+rows.length+' completed workouts</h3>'+chart(data,metric==='Top weight'||metric==='Estimated 1RM'?'lb':metric==='Volume'?'lb-reps':metric)+'</section>'+energyAnalytics()+muscleHistory33()
 }
 const analyticsBefore34=analytics;analytics=function(){return mode==='Exercise'?analyticsExercise34():analyticsBefore34()};
-reviewUI=function(){return '<section><h2>Historical exercise review</h2><p>Only change settings you can confirm. Sets and nutrition remain unchanged.</p>'+S.logs.map((l,li)=>l.items.map((p,pi)=>{let e=ex(p.id),f=flags34(e);return f.width||f.style||f.height||guideFor35(e)?'<details><summary>'+esc(l.date+' · '+e.name)+'</summary>'+variantFields34(e,'review34'+li+'_'+pi)+btn('Apply settings','reviewVariant34('+li+','+pi+')')+'</details>':''}).join('')).join('')+btn('Finish review',"S.review31='done';save();render()",'primary')+'</section>'}
+reviewUI=function(){return '<section><h2>Historical exercise review</h2><p>Only change settings you can confirm. Sets and nutrition remain unchanged.</p>'+S.logs.map((l,li)=>l.items.map((p,pi)=>{let e=ex(p.id),f=flags34(e);return f.width||f.style?'<details><summary>'+esc(l.date+' · '+e.name)+'</summary>'+variantFields34(e,'review34'+li+'_'+pi)+btn('Apply settings','reviewVariant34('+li+','+pi+')')+'</details>':''}).join('')).join('')+btn('Finish review',"S.review31='done';save();render()",'primary')+'</section>'}
 function reviewVariant34(li,pi){let l=S.logs[li],p=l.items[pi],e=ex(p.id),v=readVariant34(e,'review34'+li+'_'+pi);if(!v||tuple34(v)===tuple34(e))return;if(!confirm('Reclassify this historical exercise only?'))return;let n=resolveVariant34(e,v),old=p.id;p.id=n.id;let d=S.drafts[l.date+'|'+l.day];if(d?.items[pi]?.id===old)d.items[pi].id=n.id;save();render()}
 
 // V3.4.1 — real-backup edge cases. Preserve IDs and original metadata; only normalize
@@ -1153,11 +1188,12 @@ function normalizeEquipment35(e){
 }
 const displayBefore35=displayName34;
 displayName34=function(e){
- // Standardized main → grip width → grip style; equipment follows grip.
- let f=flags34(e),v=[e.mainName34||e.name];if(f.width)v.push(e.gripWidth34||'Unspecified');if(f.style)v.push(e.grip||'Unspecified');
- if(e.equipment35&&e.equipment35!=='Unspecified')v.push(e.equipment35);
- if(f.height&&(e.equipment35==='Cable'||e.equipment35==='Unspecified'||!e.equipment35))v.push(e.cableHeight34||'Unspecified');
- return v.join(' — ')+(e.machineSetting?' · '+e.machineSetting:'')+(e.customVariant34?' · '+e.customVariant34:'')
+ let f=flags34(e),v=[e.mainName34||e.name],known=x=>x!=null&&String(x).trim()!==''&&key34(x)!=='unspecified';
+ if(f.width&&known(e.gripWidth34))v.push(e.gripWidth34);
+ if(f.style&&known(e.grip))v.push(e.grip);
+ if(known(e.equipment35))v.push(e.equipment35);
+ if(f.height&&(e.equipment35==='Cable'||!known(e.equipment35))&&known(e.cableHeight34))v.push(e.cableHeight34);
+ return v.join(' — ')+(known(e.machineSetting)?' · '+e.machineSetting:'')+(known(e.customVariant34)?' · '+e.customVariant34:'')
 };
 const migrateBefore35=migrate;
 migrate=function(){migrateBefore35();let changed=false;for(const e of S.lib)if(normalizeEquipment35(e))changed=true;
@@ -1166,12 +1202,12 @@ migrate=function(){migrateBefore35();let changed=false;for(const e of S.lib)if(n
  }
 };
 const tupleBefore35=tuple34;tuple34=function(e){return tupleBefore35(e)+'|'+key34(equipment35(e))};
-const configBefore35=configLabel34;configLabel34=function(e){let f=flags34(e);return [equipment35(e),f.width?e.gripWidth34||'Unspecified':'',f.style?e.grip||'Unspecified':'',f.height&&(equipment35(e)==='Cable'||equipment35(e)==='Unspecified')?e.cableHeight34||'Unspecified':'',e.machineSetting,e.customVariant34].filter(Boolean).join(' · ')};
+const configBefore35=configLabel34;configLabel34=function(e){let f=flags34(e);return [equipment35(e),f.width?e.gripWidth34:'',f.style?e.grip:'',f.height&&(equipment35(e)==='Cable'||equipment35(e)==='Unspecified')?e.cableHeight34:'',e.machineSetting,e.customVariant34].filter(x=>x&&key34(x)!=='unspecified').join(' · ')};
 const matchBefore35=match34;match34=function(e,q){return matchBefore35(e,q)||key34(q).split(' ').filter(Boolean).every(w=>key34([e.mainName34,e.muscle,e.category,...equipmentChoices35(e),...familyMembers34(e).flatMap(x=>[x.before35?.name,x.before35?.mainName34,x.name,x.primary,x.secondary])].join(' ')).includes(w))};
 function changeEquipment35(id,prefix){
  let e=ex(id),v=$(prefix+'equipment35')?.value;if(!e)return;
  let h=$(prefix+'cableHeight34');if(h){let shown=v==='Cable'||v==='Unspecified';h.hidden=!shown;let lab=document.querySelector('label[for="'+prefix+'cableHeight34"]');if(lab)lab.hidden=!shown;if(!shown)h.value='Unspecified'}
- let hint=$(prefix+'equipHint35');if(hint)hint.textContent=guideFor35(e)?.formats[v]?.[0]||'Choose the actual equipment; unspecified keeps historical equipment unknown.'
+ let hint=$(prefix+'equipHint35');if(hint)hint.textContent=guideFor35(e)?.formats[v]?.[0]||'Choose equipment if known; otherwise leave this field blank.'
 }
 const variantBefore35=variantFields34;
 variantFields34=function(e,prefix,defaults=false){
@@ -1181,7 +1217,7 @@ variantFields34=function(e,prefix,defaults=false){
  if(f.height&&val!=='Cable'&&val!=='Unspecified'){
   html=html.replace('<label for="'+prefix+'cableHeight34">','<label hidden for="'+prefix+'cableHeight34">').replace('<select id="'+prefix+'cableHeight34">','<select hidden id="'+prefix+'cableHeight34">')
  }
- return '<label for="'+prefix+'equipment35">Equipment / variation</label><select id="'+prefix+'equipment35" onchange="changeEquipment35('+Number(e.id)+',\''+prefix+'\')">'+opts(choices.map(x=>[x,x]),val)+'</select><small class="equipment-hint35" id="'+prefix+'equipHint35">'+esc(g?.formats[val]?.[0]||'Choose the actual equipment. Do not guess an older setup.')+'</small>'+html
+ return '<label for="'+prefix+'equipment35">Equipment / variation</label><select id="'+prefix+'equipment35" onchange="changeEquipment35('+Number(e.id)+',\''+prefix+'\')">'+opts(choices.map(x=>[x,x==='Unspecified'?'Choose equipment (optional)':x]),val)+'</select><small class="equipment-hint35" id="'+prefix+'equipHint35">'+esc(g?.formats[val]?.[0]||'Choose equipment if known.')+'</small>'+html
 };
 const readBefore35=readVariant34;readVariant34=function(e,prefix,requireChoice=true){
  let eq=$(prefix+'equipment35')?.value||equipment35(e),h=flags34(e).height?$(prefix+'cableHeight34'):null;
@@ -1331,11 +1367,11 @@ function poseArt35(e){
 }
 function technique35(e){
  let g=guidance35(e),eq=equipment35(e),f=g.formats[eq],source=g.aceOverride||((eq==='Cable'&&g.aceCable)?g.aceCable:g.ace),strength=f?.[1]?SL35+f[1]:SL35.slice(0,-1),nip=g.nippard||NIP35;
- let setup=f?.[0]||'The previous equipment is not specified. Confirm the actual machine or free-weight configuration before using equipment-specific cues.';
+ let setup=f?.[0]||'Use the general setup cues and check the instructions for the equipment you are using.';
  if(e.mainName34==='Seated Row'&&e.gripWidth34==='Wide')setup+=' For the wide setup, allow elbows to travel outward comfortably; emphasize mid-back without shrugging.';
  if(e.mainName34==='Seated Row'&&e.gripWidth34==='Narrow')setup+=' For the narrow setup, keep elbows nearer the sides and focus on a controlled lat stretch.';
  if(e.mainName34==='Chest Fly'&&eq==='Cable'&&e.cableHeight34!=='Unspecified')setup+=' Your selected pulley height: '+e.cableHeight34+'.';
- return '<div class="technique35"><h3>Form & setup</h3><p class="muted">'+esc(e.mainName34)+' · '+esc(eq)+'</p>'+poseArt35(e)+'<small>Original simplified movement illustration. Confirm machine-specific positioning; the drawing is not a range-of-motion prescription.</small><div class="mapgrid35">'+map35(e)+'<div><h4>Muscles targeted</h4><p><span class="dot35 primary35"></span> <strong>Primary</strong><br>'+esc(e.primary||'Not assigned')+'</p><p><span class="dot35 secondary35"></span> <strong>Secondary</strong><br>'+esc(e.secondary||'None assigned')+'</p><small>Red intensity shows assigned emphasis, not measured activation. Some deep or overlapping muscles are shown as nearby surface regions.</small></div></div><h4>1. Setup & posture</h4><p>'+esc(setup)+'</p><p>'+esc(g.setup)+'</p><h4>2. Controlled repetition</h4><p>'+esc(g.rep)+'</p><h4>3. Avoid these mistakes</h4><p>'+esc(g.avoid)+'</p><small>Use a comfortable range, keep the load manageable, and stop if you experience sharp or unusual pain. Choose grip/attachment appropriate to the equipment. Log dumbbell loads consistently per hand or total; machine and free weights are not interchangeable.</small><details><summary>Technique references</summary><p><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">ACE exercise reference</a> · <a href="'+esc(nip)+'" target="_blank" rel="noopener noreferrer">Jeff Nippard technique principles</a> · <a href="'+esc(strength)+'" target="_blank" rel="noopener noreferrer">Strength Level reference</a></p><small>Original paraphrased educational cues. No copied third-party artwork. Equipment-specific recommendations are adapted to the selected configuration, not represented as direct quotations.</small></details></div>'
+ return '<div class="technique35"><h3>Form & setup</h3><p class="muted">'+esc(catalogName36(e))+'</p>'+poseArt35(e)+'<small>Original simplified movement illustration. Confirm machine-specific positioning; the drawing is not a range-of-motion prescription.</small><div class="mapgrid35">'+map35(e)+'<div><h4>Muscles targeted</h4><p><span class="dot35 primary35"></span> <strong>Primary</strong><br>'+esc(e.primary||'Not assigned')+'</p><p><span class="dot35 secondary35"></span> <strong>Secondary</strong><br>'+esc(e.secondary||'None assigned')+'</p><small>Red intensity shows assigned emphasis, not measured activation. Some deep or overlapping muscles are shown as nearby surface regions.</small></div></div><h4>1. Setup & posture</h4><p>'+esc(setup)+'</p><p>'+esc(g.setup)+'</p><h4>2. Controlled repetition</h4><p>'+esc(g.rep)+'</p><h4>3. Avoid these mistakes</h4><p>'+esc(g.avoid)+'</p><small>Use a comfortable range, keep the load manageable, and stop if you experience sharp or unusual pain. Choose a comfortable, appropriate grip for the recorded exercise. Log dumbbell loads consistently per hand or total; machine and free weights are not interchangeable.</small><details><summary>Technique references</summary><p><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">ACE exercise reference</a> · <a href="'+esc(nip)+'" target="_blank" rel="noopener noreferrer">Jeff Nippard technique principles</a> · <a href="'+esc(strength)+'" target="_blank" rel="noopener noreferrer">Strength Level reference</a></p><small>Original paraphrased educational cues. No copied third-party artwork. Equipment-specific recommendations are adapted to the selected configuration, not represented as direct quotations.</small></details></div>'
 }
 function previewGuide35(id){
  let e=ex(id),eq=$('guideEquipment35')?.value||equipment35(e),w=$('guideWidth35')?.value||e.gripWidth34,h=$('guideHeight35')?.value||e.cableHeight34;
@@ -1350,7 +1386,7 @@ function guidePanel35(e){
  let g=guideFor35(e),f=flags34(e),choices=equipmentChoices35(e);
  if(!g)return technique35(e);
  const change='previewGuide35('+Number(e.id)+')';
- return '<section class="guide-panel35"><h3>Technique guide</h3><label for="guideEquipment35">Preview equipment</label><select id="guideEquipment35" onchange="'+change+'">'+opts(choices.map(x=>[x,x]),equipment35(e))+'</select>'+(e.mainName34==='Seated Row'?'<label for="guideWidth35">Preview grip width</label><select id="guideWidth35" onchange="'+change+'">'+opts(widths34.map(x=>[x,x]),e.gripWidth34)+'</select>':'')+(f.height?'<label for="guideHeight35" '+(equipment35(e)==='Cable'?'':'hidden')+'>Preview pulley height</label><select id="guideHeight35" '+(equipment35(e)==='Cable'?'':'hidden')+' onchange="'+change+'">'+opts(heights34.map(x=>[x,x]),e.cableHeight34)+'</select>':'')+'<small>Preview only. Your recorded exercise, settings and statistics are not changed.</small><div id="guideContent35">'+technique35(e)+'</div></section>'
+ return '<section class="guide-panel35"><h3>Technique guide</h3><label for="guideEquipment35">Preview equipment</label><select id="guideEquipment35" onchange="'+change+'">'+opts(choices.map(x=>[x,x==='Unspecified'?'General guide':x]),equipment35(e))+'</select>'+(e.mainName34==='Seated Row'?'<label for="guideWidth35">Preview grip width</label><select id="guideWidth35" onchange="'+change+'">'+opts(widths34.map(x=>[x,x==='Unspecified'?'Any grip width':x]),e.gripWidth34)+'</select>':'')+(f.height?'<label for="guideHeight35" '+(equipment35(e)==='Cable'?'':'hidden')+'>Preview pulley height</label><select id="guideHeight35" '+(equipment35(e)==='Cable'?'':'hidden')+' onchange="'+change+'">'+opts(heights34.map(x=>[x,x==='Unspecified'?'General cable setup':x]),e.cableHeight34)+'</select>':'')+'<small>Preview only. Your recorded exercise, settings and statistics are not changed.</small><div id="guideContent35">'+technique35(e)+'</div></section>'
 }
 function showTechnique35(id){let e=ex(id);if(!e)return;exercisePopup(id)}
 const popupBefore35=exercisePopup;
@@ -1370,38 +1406,41 @@ const libraryBefore35=libraryRow34;libraryRow34=function(rep){
 // completed sets and user fitness. Defaults are editorial, not ACE's ratings.
 const difficultyLevels351=['Beginner','Intermediate','Advanced','Expert'];
 const difficultyDescriptions351=[
- 'Straightforward movement pattern with relatively stable support. Learn setup and controlled range first.',
- 'Requires more coordination, positioning or independent control. Practise the movement before increasing load.',
- 'Demands substantial bracing, balance or technical control. Learn the movement with an appropriate load.',
- 'Highly technical or specialised movement requiring extensive skill and practice. Qualified instruction is valuable.'
+ 'Accessible to beginners: a straightforward movement or a supported setup. Learn the setup and controlled range before adding load.',
+ 'Requires more independent control, bracing, balance or coordination. Practise technique before progressing.',
+ 'Unusually demanding technique or balance, beyond typical gym movements. Learn the pattern with appropriate instruction and load.',
+ 'Specialised high-skill movement requiring extensive practice. Qualified instruction is valuable.'
 ];
+// V3.5.3 — editorial technique levels, independent of load, effort or RIR.
+// Equipment variants may change stability and coordination, not difficulty merely because
+// they can be loaded more heavily. Use the main movement default for unspecified setups.
 const defaultDifficulty351={
- 'bent over row':3,'lat pulldown':1,'seated row':1,'face pull':2,'biceps curl':1,'hammer curl':1,
- 'bench press':2,'incline chest press':2,'chest fly':2,'shoulder press':2,'lateral raise':1,'triceps pushdown':1,
- 'squat':3,'romanian deadlift':3,'leg press':2,'leg curl':1,'leg extension':1,'leg extension single':1,
+ 'bent over row':2,'lat pulldown':1,'seated row':1,'face pull':1,'biceps curl':1,'hammer curl':1,
+ 'bench press':1,'incline chest press':1,'chest fly':1,'shoulder press':2,'lateral raise':1,'triceps pushdown':1,
+ 'squat':2,'romanian deadlift':2,'leg press':1,'leg curl':1,'leg extension':1,'leg extension single':1,
  'seated calf raise':1,'standing calf raise':1,'pull up':2,'single arm row':2,'chest supported row':1,
- 'reverse fly':2,'preacher curl':1,'incline curl':2,'overhead triceps extension':2,'dips':3,'hip thrust':2,
- 'plank':1,'deadlift':3,'bulgarian split squat':3,'crunch':2,'shrug':1,'rear delt pull':2,
- 'front raise':1,'pendlay row':3,'diverting lat pulldown':2,'hip adduction':2,'oblique cable twists':2,
- 'glute extension':2,'hammer press':1
+ 'reverse fly':1,'preacher curl':1,'incline curl':1,'overhead triceps extension':1,'dips':2,'hip thrust':2,
+ 'plank':1,'deadlift':2,'bulgarian split squat':2,'crunch':1,'shrug':1,'rear delt pull':1,
+ 'front raise':1,'pendlay row':2,'diverting lat pulldown':1,'hip adduction':1,'oblique cable twists':2,
+ 'glute extension':1,'hammer press':1
+};
+const difficultyByEquipment353={
+ 'bench press':{'barbell':2,'dumbbells':1,'machine':1,'smith machine':1},
+ 'incline chest press':{'barbell':2,'dumbbells':1,'machine':1,'smith machine':1,'cable':1},
+ 'shoulder press':{'barbell':2,'dumbbells':2,'machine':1,'smith machine':1},
+ 'squat':{'barbell':2,'dumbbells':2,'smith machine':2,'machine':1},
+ 'standing calf raise':{'barbell':2},
+ 'pull up':{'bodyweight':2,'assisted machine':2,'weighted bodyweight':2},
+ 'single arm row':{'machine':1,'cable':2,'dumbbells':2},
+ 'dips':{'bodyweight':2,'assisted machine':2,'weighted bodyweight':2},
+ 'hip thrust':{'barbell':2,'dumbbells':2,'machine':1,'bodyweight':1},
+ 'bulgarian split squat':{'barbell':3,'dumbbells':2,'smith machine':2,'bodyweight':2},
+ 'oblique cable twists':{'cable':2,'machine':1},
+ 'glute extension':{'machine':1,'cable':1,'bodyweight':1}
 };
 function autoDifficulty351(e){
- let k=key34(e?.mainName34||e?.name),eq=equipment35(e),n=defaultDifficulty351[k]||0;
- if(!n)return 0;
- const machine=/machine|45° sled/i.test(eq),barbell=/barbell|smith|trap bar/i.test(eq);
- if(machine&&['bench press','incline chest press','shoulder press','chest fly','reverse fly','lateral raise','hip adduction','glute extension','single arm row'].includes(k))n=1;
- if(k==='squat'){if(eq==='Dumbbells'||eq==='Smith machine'||eq==='Machine')n=2;}
- if(k==='shoulder press'&&eq==='Barbell')n=3;
- if(k==='bench press'&&eq==='Barbell')n=3;
- if(k==='incline chest press'&&eq==='Barbell')n=3;
- if(k==='lateral raise'&&eq==='Cable')n=2;
- if(k==='standing calf raise'&&barbell)n=2;
- if(k==='dips'&&eq==='Assisted machine')n=2;
- if(k==='pull up'&&eq==='Weighted bodyweight')n=3;
- if(k==='hip thrust'&&eq==='Bodyweight')n=1;
- if(k==='crunch'&&eq==='Bodyweight')n=1;
- if(k==='hip adduction'&&eq==='Bodyweight')n=1;
- return n
+ let k=key34(e?.mainName34||e?.name),eq=key34(equipment35(e));
+ return difficultyByEquipment353[k]?.[eq]??defaultDifficulty351[k]??0;
 }
 function difficulty351(e){let n=e?.difficulty351;return Number.isInteger(n)&&n>=1&&n<=4?n:autoDifficulty351(e)}
 function difficultySegments351(n){return '<span class="difficulty-track351" aria-hidden="true">'+difficultyLevels351.map((x,i)=>'<span class="difficulty-segment351 '+(i+1<=n?'filled351':'')+' '+(i+1===n?'current351':'')+'"></span>').join('')+'</span>'}
@@ -1447,4 +1486,164 @@ if(typeof MutationObserver==='function'&&document.body){
  valueObserver352.observe(document.body,{childList:true,subtree:true});
 }
 
-migrate();upgradeReview();render();</script></body></html>
+// V3.6 — preserve plan slot IDs and allow independently named reusable plans.
+// Optional weekly assignments replace only the old default calendar, never logged or draft data.
+const weekNames354=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function activePlan354(j){return Number.isInteger(Number(j))&&Number(j)>=0&&Array.isArray(S.plan[Number(j)])&&!S.archivedPlans04?.[Number(j)]}
+function activePlans354(){return S.names.map((n,i)=>[i,n]).filter(([i])=>activePlan354(i))}
+function planSelectOptions354(history=false){
+ const list=activePlans354();if(history)for(let j of [...new Set([day,...S.logs.filter(l=>l.date===date).map(l=>l.day),...Object.values(S.drafts).filter(l=>l.date===date).map(l=>l.day)])])if(S.plan[j]&&!list.some(([i])=>i===j))list.push([j,(S.names[j]||'Workout').replace(/^\[Archived\] /,'')+' (Archived)']);return list
+}
+function weekSchedule354(){return Array.from({length:7},(_,i)=>[...new Set((Array.isArray(S.weeklySchedule354?.[i])?S.weeklySchedule354[i]:(i<5?[i]:[])).map(Number))].filter(activePlan354))}
+function planMuscles354(j){return Array.isArray(S.planMuscles354?.[j])?S.planMuscles354[j]:[]}
+function planAllows354(e,j){return !!e&&activePlan354(j)&&planCats(j).includes(exerciseCategory331(e))&&(!planMuscles354(j).length||planMuscles354(j).includes(e.muscle))}
+function planGroups354(){return [...new Set(catalog34().map(e=>e.muscle).filter(Boolean))].sort(alpha34)}
+const ensureScheduleBefore354=ensureSchedule;
+ensureSchedule=function(){ensureScheduleBefore354();if(tab==='Split Plans'&&!activePlan354(day)){let first=activePlans354()[0];if(first)day=first[0]}};
+scheduled=function(d){
+ let i=(new Date(d+'T12:00:00').getDay()+6)%7;
+ return [...new Set([...(!S.skipped[d]?weekSchedule354()[i]||[]:[]),...(S.extra[d]||[]).map(Number).filter(activePlan354),...S.logs.filter(l=>l.date===d).map(l=>l.day),...Object.values(S.drafts).filter(l=>l.date===d&&l.items.some(p=>p.sets.some(s=>s.done&&!s.warm))).map(l=>l.day)])].filter(j=>Array.isArray(S.plan[j]))
+};
+function togglePlanMuscle354(j,group,on){
+ muscleFiltersOpen354=true;if(!activePlan354(j))return;let list=planMuscles354(j);(S.planMuscles354||={})[j]=on?[...new Set([...list,group])]:list.filter(x=>x!==group);save();render()
+}
+function checkList354(items,prefix,selected){return '<div class="checks354">'+items.map(([v,l],i)=>'<label for="'+prefix+i+'"><input type="checkbox" id="'+prefix+i+'" value="'+esc(v)+'" '+(selected.includes(v)?'checked':'')+'> '+esc(l)+'</label>').join('')+'</div>'}
+function checkedList354(items,prefix){return items.filter((_,i)=>$(prefix+i)?.checked).map(([v])=>v)}
+function createForm354(scheduleNow=false){
+ let choices=activePlans354(),p=scheduleNow?'sched354':'new354';
+ return '<div class="plan-form354"><label for="'+p+'Name">Plan name</label><input type="text" id="'+p+'Name" placeholder="e.g. Chest + Back" maxlength="80"><label for="'+p+'Base">Start from</label><select id="'+p+'Base" onchange="copyPlanOptions354(\''+p+'\')">'+opts([[-1,'Blank plan'],[-2,'Legs 2 preset'],[-3,'Push / Pull preset'],...choices],-1)+'</select><label>Training categories</label>'+checkList354(cats.map(c=>[c,c]),p+'Cat',cats)+'<details><summary>Limit to muscle groups (optional)</summary><p class="muted">Leave all unchecked to include every muscle group in the selected categories.</p>'+checkList354(planGroups354().map(g=>[g,g]),p+'Group',[])+'</details><div class="plan-actions354">'+btn(scheduleNow?'Create & schedule':'Create split plan',"createPlan354('"+p+"',"+scheduleNow+")",'primary')+'</div></div>'
+}
+function copyPlanOptions354(prefix){
+ let base=Number($(prefix+'Base').value),selected=base>=0?planCats(base):base===-2?['Legs']:base===-3?['Push','Pull']:cats;
+ cats.forEach((c,i)=>{if($(prefix+'Cat'+i))$(prefix+'Cat'+i).checked=selected.includes(c)});
+ planGroups354().forEach((g,i)=>{if($(prefix+'Group'+i))$(prefix+'Group'+i).checked=base>=0&&planMuscles354(base).includes(g)})
+}
+function uniquePlanName354(name,except=-1){return !!name&&!S.names.some((x,i)=>i!==except&&activePlan354(i)&&key34(x)===key34(name))}
+function appendPlan354(name,items,categories,groups=[]){
+ // Never splice the arrays: logged sessions and drafts reference the same slot ID.
+ const j=S.plan.length;S.names.push(name);S.plan.push(JSON.parse(JSON.stringify(items)));(S.planCategories||={})[j]=[...new Set(categories)];if(groups.length)(S.planMuscles354||={})[j]=[...new Set(groups)];day=j;return j
+}
+function createPlan354(prefix,scheduleNow=false){
+ const name=clean34($(prefix+'Name')?.value),base=Number($(prefix+'Base')?.value),categories=checkedList354(cats.map(c=>[c,c]),prefix+'Cat'),groups=checkedList354(planGroups354().map(g=>[g,g]),prefix+'Group');
+ if(!uniquePlanName354(name))return alert(name?'A plan with this name already exists.':'Enter a name for the split plan.');
+ if(!categories.length)return alert('Select at least one training category.');
+ if(base>=0&&!activePlan354(base))return alert('Choose an active plan or start from blank.');
+ const ids=base===-2?[14,13,33,15,17]:[6,0,24,1,11,4],items=base>=0?S.plan[base]:base===-1?[]:ids.filter(id=>ex(id)&&!ex(id).archived).map(id=>({id,n:3,min:8,max:12,w:0}));
+ const j=appendPlan354(name,items,categories,groups);save();if(scheduleNow)scheduleExtra(j);else go('Split Plans')
+}
+function renamePlan354(){if(!activePlan354(day))return;let name=clean34($('renamePlan354')?.value);if(!uniquePlanName354(name,day))return alert(name?'A plan with this name already exists.':'Enter a plan name.');S.names[day]=name;save();render()}
+function addWeekly354(i){
+ weeklyOpen354=true;let el=$('weeklyAdd354'+i);if(!el||el.value==='')return;let j=Number(el.value);if(!activePlan354(j))return;
+ let w=weekSchedule354();if(!w[i].includes(j))w[i].push(j);S.weeklySchedule354=w;save();render()
+}
+function removeWeekly354(i,j){weeklyOpen354=true;let w=weekSchedule354();w[i]=w[i].filter(x=>x!==j);S.weeklySchedule354=w;save();render()}
+function weeklyEditor354(){
+ let w=weekSchedule354(),choices=activePlans354();
+ return '<details class="plan-control354" id="weeklyEditor354" '+(weeklyOpen354?'open':'')+' ontoggle="weeklyOpen354=this.open"><summary>Weekly recurring schedule</summary><p class="muted">Assign one or more plans to any weekday. Unassigned days are rest days. Saved workouts and drafts are unaffected.</p>'+weekNames354.map((n,i)=>'<div class="week-slot354"><h4>'+n+'</h4>'+(w[i].length?w[i].map(j=>'<div class="week-plan354"><span>'+esc(S.names[j])+'</span><button aria-label="Remove '+esc(S.names[j])+' from '+n+'" onclick="removeWeekly354('+i+','+j+')">Remove</button></div>').join(''):'<small>Rest day</small>')+(choices.some(([j])=>!w[i].includes(j))?'<div class="row" style="margin-top:12px"><select class="left-value352" id="weeklyAdd354'+i+'" aria-label="Add plan to '+n+'">'+opts([['','Select plan'],...choices.filter(([j])=>!w[i].includes(j))],'')+'</select>'+btn('Add','addWeekly354('+i+')')+'</div>':'')+'</div>').join('')+'</details>'
+}
+let weeklyOpen354=false,muscleFiltersOpen354=false;
+function archiveSplit354(){
+ if(!activePlan354(day)||!confirm('Archive this split plan? It will be removed from recurring and future one-off scheduling. Its exercises, saved workouts and drafts are retained.'))return;
+ const j=day;(S.archivedPlans04||={})[j]=true;S.weeklySchedule354=weekSchedule354();
+ for(let d in S.extra)if(d>=today())S.extra[d]=S.extra[d].filter(x=>x!==j);
+ const active=activePlans354();if(active.length)day=active[0][0];save();render()
+}
+function restoreSplit354(j){if(!S.plan[j]||!S.archivedPlans04?.[j])return;delete S.archivedPlans04[j];S.names[j]=S.names[j].replace(/^\[Archived\] /,'');day=j;save();render()}
+deletePlan04=archiveSplit354;
+function archivedSplitUI354(){let list=S.names.map((n,j)=>[j,n]).filter(([j])=>S.archivedPlans04?.[j]);return list.length?'<details class="plan-control354"><summary>Archived split plans ('+list.length+')</summary>'+list.map(([j,n])=>'<div class="week-plan354"><span>'+esc(n.replace(/^\[Archived\] /,''))+'</span>'+btn('Restore','restoreSplit354('+j+')')+'</div>').join('')+'</details>':''}
+function removePlanExercise354(i){if(!activePlan354(day)||!confirm('Remove this exercise from the split plan? Existing workout history and drafts will not change.'))return;S.plan[day].splice(i,1);save();render()}
+plan=function(){
+ let active=activePlans354(),chosen=activePlan354(day),head='<h2>Split Plans</h2><section class="plan-form354"><div class="plan-select354"><label for="splitSelect354">Select a split plan</label><select id="splitSelect354" class="left-value352" onchange="day=+this.value;render()">'+opts(active,day)+'</select></div><details class="plan-control354" '+(!active.length?'open':'')+'><summary>+ New split plan</summary>'+createForm354()+'</details>'+weeklyEditor354()+archivedSplitUI354()+'</section>';
+ if(!chosen)return head+'<p class="muted">Create a split plan to start planning workouts.</p>';
+ return head+'<section class="plan-form354"><h3>'+esc(S.names[day])+'</h3><label for="renamePlan354">Plan name</label><input type="text" class="plan-name354" id="renamePlan354" maxlength="80" value="'+esc(S.names[day])+'"><div class="plan-actions354">'+btn('Save name','renamePlan354()')+btn('Schedule workout',"date=today();go('Schedule')")+'</div><label>Training categories</label><div class="checks354">'+cats.map(c=>'<label><input type="checkbox" '+(planCats(day).includes(c)?'checked':'')+' onchange="toggleCat(\''+c+'\',this.checked)"> '+c+'</label>').join('')+'</div><details class="plan-control354" '+(muscleFiltersOpen354?'open':'')+' ontoggle="muscleFiltersOpen354=this.open"><summary>Limit exercise picker by muscle group</summary><p class="muted">Leave all unchecked for all muscles. Filters never remove existing exercises.</p><div class="checks354">'+planGroups354().map((g,i)=>'<label><input type="checkbox" '+(planMuscles354(day).includes(g)?'checked':'')+' onchange="togglePlanMuscle354('+day+',planGroups354()['+i+'],this.checked)"> '+esc(g)+'</label>').join('')+'</div></details></section>'+comboTools(true)+S.plan[day].map((p,i)=>{let e=ex(p.id),l=last(p.id),rec=l?recommendation(l):'';return '<section class="reorder-card322"><div class="exercise-header322"><h3>'+esc(e.name)+'</h3>'+moveArrows322('plan',i,S.plan[day].length)+'</div>'+difficultyCompact351(e)+'<div class="grid">'+[['n','Sets'],['min','Min reps'],['max','Max reps'],['w','Target lb']].map(([k,n])=>'<div><label>'+n+'</label>'+inp(p[k],'S.plan[day]['+i+'].'+k+'=Math.max('+(k==='w'?0:1)+',+this.value);save()','type=number min=0 step=any')+'</div>').join('')+'</div><div class="row plan-card-actions354">'+btn('Remove','removePlanExercise354('+i+')')+(rec.startsWith('Ready')?btn(rec,'S.plan[day]['+i+'].w='+fmt(Math.max(...l.sets.filter(s=>s.done&&!s.warm).map(s=>s.w))+e.inc)+';save();render()','good'):'')+'</div></section>'}).join('')+'<section><h3>Add exercise to '+esc(S.names[day])+'</h3>'+exercisePicker331('planExercise','addPlan()','Add exercise')+'<p><small>Plan edits apply to new sessions. Existing drafts remain unchanged.</small></p>'+btn('Reset current draft to plan',"if(confirm('Discard current unsaved draft?')){delete S.drafts[key()];save();go('Workout')}")+'</section><section>'+btn('Archive split plan','archiveSplit354()','danger')+'<p><small>Archiving preserves historical workouts, drafts and the plan itself.</small></p></section>'
+};
+schedule=function(){
+ let choices=activePlans354();return '<h2>Add workout</h2>'+dateInput()+'<section class="plan-form354"><h3>Choose a split plan</h3>'+(choices.length?'<label for="extraPick">Workout plan</label><select id="extraPick" class="left-value352">'+opts(choices,day)+'</select><div class="plan-actions354">'+btn('Schedule',"scheduleExtra(+$('extraPick').value)",'primary')+'</div>':'<p>No active split plans. Create one below.</p>')+'</section><section><h3>Create a new split plan</h3>'+createForm354(true)+'</section>'
+};
+const scheduleExtraBefore354=scheduleExtra;scheduleExtra=function(j){if(!activePlan354(j))return alert('Choose an active split plan.');scheduleExtraBefore354(j)};
+comboTools=function(rec){let choices=activePlans354();if(choices.length<2)return '';return '<section class="plan-form354"><details class="plan-control354"><summary>Combine split plans</summary><p class="muted">Select two or more plans to combine.</p>'+checkList354(choices,'comboCheck354',[])+(rec?'<label for="comboName354">New plan name</label><input type="text" id="comboName354" maxlength="80" placeholder="Name your combination">':'')+'<div class="plan-actions354">'+btn(rec?'Create combo plan':'Use combo for this session','makeCombo('+rec+')','primary')+'</div></details></section>'};
+makeCombo=function(rec){
+ let ids=checkedList354(activePlans354(),'comboCheck354');if(ids.length<2)return alert('Select at least two split plans.');
+ let items=JSON.parse(JSON.stringify(ids.flatMap(j=>S.plan[j])));
+ if(rec){let name=clean34($('comboName354')?.value)||ids.map(j=>S.names[j]).join(' + ');if(!uniquePlanName354(name))return alert('Choose a different name for the combo plan.');let groups=ids.every(j=>planMuscles354(j).length)?[...new Set(ids.flatMap(planMuscles354))]:[];appendPlan354(name,items,[...new Set(ids.flatMap(planCats))],groups)}
+ else {if(!confirm('Replace current session exercises? Saved history remains until you save again.'))return;draft().items=items.map(p=>({...p,sets:Array.from({length:p.n},()=>({w:p.w,r:p.min,rir:'',done:false,warm:false}))}));draft().combo=ids}
+ save();render()
+};
+// Rebuild generated display names once, with no alterations to variant tuples or workout IDs.
+const migrateBefore354=migrate;
+migrate=function(){migrateBefore354();let changed=false;for(let e of S.lib){let n=displayName34(e);if(e.name!==n){e.name=n;changed=true}}if(changed)save()};
+
+// V3.6 — one catalog exercise for each equipment/setup; only grip width/style are variable inside it.
+// Keep the original movement family for anatomical guides and the saved configuration fields for history.
+let equipmentCatalog36Ready=false;
+const rootKey36=mainKey34;
+function known36(x){return x!=null&&String(x).trim()!==''&&key34(x)!=='unspecified'}
+function equipmentKey36(e){return JSON.stringify([rootKey36(e),known36(e?.equipment35)?key34(e.equipment35):'',known36(e?.cableHeight34)?key34(e.cableHeight34):'',known36(e?.machineSetting)?key34(e.machineSetting):'',known36(e?.customVariant34)?key34(e.customVariant34):''])}
+mainKey34=function(e){return equipmentCatalog36Ready?equipmentKey36(e):rootKey36(e)};
+function catalogName36(e){
+ if(e.displayTitle36)return e.displayTitle36;
+ let name=e.mainName34||e.name||'Exercise',eq=equipment35(e),prefix={'Dumbbells':'Dumbbell','Barbell':'Barbell','Cable':'Cable','Machine':'Machine','Smith machine':'Smith Machine','Trap bar':'Trap Bar','45° sled':'45° Sled','Horizontal machine':'Horizontal Machine','Seated machine':'Seated Machine','Lying machine':'Lying Machine','Assisted machine':'Assisted Machine','Weighted bodyweight':'Weighted','Bodyweight':'Bodyweight'}[eq]||eq;
+ if(known36(eq)){
+  if(name==='Incline Chest Press')name='Incline '+prefix+' Chest Press';
+  else if(name==='Bench Press'&&eq==='Machine')name='Machine Chest Press';
+  else if(name==='Bent Over Row')name='Bent-Over '+prefix+' Row';
+  else if(name==='Seated Row')name='Seated '+prefix+' Row';
+  else if(name==='Leg Curl'&&eq==='Seated machine')name='Seated Leg Curl';
+  else if(name==='Leg Curl'&&eq==='Lying machine')name='Lying Leg Curl';
+  else if(name==='Shoulder Press'&&eq==='Barbell')name='Barbell Overhead Press';
+  else if(eq==='Bodyweight'&&['Plank','Pull-Up','Dips'].includes(name)){}
+  else if(!key34(name).includes(key34(prefix)))name=prefix+' '+name;
+ }
+ if(known36(e.cableHeight34)&&(eq==='Cable'||!known36(eq)))name=e.cableHeight34+' '+name;
+ if(known36(e.machineSetting))name+=' · '+e.machineSetting;
+ if(known36(e.customVariant34))name+=' · '+e.customVariant34;
+ return name;
+}
+displayName34=function(e){let f=flags34(e);return [catalogName36(e),f.width&&known36(e.gripWidth34)?e.gripWidth34:'',f.style&&known36(e.grip)?e.grip:''].filter(Boolean).join(' — ')};
+configLabel34=function(e){let f=flags34(e);return [f.width&&known36(e.gripWidth34)?e.gripWidth34:'',f.style&&known36(e.grip)?e.grip:''].filter(Boolean).join(' · ')};
+sorted34=function(list){return [...list].sort((a,b)=>cats.indexOf(exerciseCategory331(a))-cats.indexOf(exerciseCategory331(b))||alpha34(a.muscle,b.muscle)||alpha34(catalogName36(a),catalogName36(b)))};
+rowLabel34=function(e){return '<span class="exercise-name34">'+esc(catalogName36(e))+'</span>'+tag34(e)};
+match34=function(e,q){return key34(q).split(' ').filter(Boolean).every(w=>key34([catalogName36(e),e.mainName34,e.muscle,e.category,...familyMembers34(e).flatMap(x=>[x.name,x.primary,x.secondary,x.originalName,x.before35?.name])].join(' ')).includes(w))};
+variantFields34=function(e,prefix,defaults=false){
+ let f=flags34(e),field=(k,label,choices)=>'<label for="'+prefix+k+'">'+label+'</label><select id="'+prefix+k+'">'+opts(choices.map(x=>[x,x==='Unspecified'?'Choose '+label.toLowerCase()+' (optional)':x]),defaults?'Unspecified':e[k]||'Unspecified')+'</select>';
+ return f.width||f.style?'<div class="variant-fields34">'+(f.width?field('gripWidth34','Grip width',widths34):'')+(f.style?field('grip','Grip style',styles34):'')+'</div>':'';
+};
+readVariant34=function(e,prefix){let f=flags34(e),v={...e};for(let [k,flag,choices] of [['gripWidth34','width',widths34],['grip','style',styles34]]){if(!f[flag])continue;let el=$(prefix+k);if(!el)continue;let val=el.value||'Unspecified';if(!choices.includes(val)){alert('Choose a listed grip or leave the field blank.');return null}v[k]=val}return v};
+sessionVariantFields34=function(e,i){let fields=variantFields34(e,'sessionChange34'+i);return fields?fields+btn('Apply grip','applySessionVariant34('+i+')'):''};
+flagsFields34=function(e,prefix){let f=e?flags34(e):{};return '<div class="variant-flags34">'+[['width','Grip width'],['style','Grip style']].map(([k,label])=>'<label><input type="checkbox" id="'+prefix+k+'" '+(f[k]?'checked':'')+'> '+label+'</label>').join('')+'</div>'};
+readFlags34=function(prefix){return {width:!!$(prefix+'width')?.checked,style:!!$(prefix+'style')?.checked}};
+guidePanel35=function(e){return '<section class="guide-panel35">'+technique35(e)+'</section>'};
+function equipmentAddChoices36(){let m=new Map();for(let e of S.lib)if(!e.archived&&guideFor35(e)&&!m.has(rootKey36(e)))m.set(rootKey36(e),e);return [...m.values()].sort((a,b)=>alpha34(a.mainName34,b.mainName34))}
+function equipmentCreateFields36(id){
+ let e=ex(id),g=guideFor35(e);if(!g)return '';
+ let eq=Object.keys(g.formats);
+ return '<label for="newEquip36">Equipment</label><select id="newEquip36" class="left-value352" onchange="equipmentNewHeight36()">'+opts([['','Choose equipment'],...eq.map(x=>[x,x])],'')+'</select>'+(e.mainName34==='Chest Fly'?'<label id="newHeightLabel36" for="newHeight36" hidden>Fixed pulley height (optional)</label><select id="newHeight36" hidden>'+opts(heights34.map(x=>[x,x==='Unspecified'?'Any height':x]),'Unspecified')+'</select>':'')+'<label for="newSetup36">Specific setup name (optional)</label><input id="newSetup36" placeholder="e.g. Rope, wide platform" maxlength="80"><small>This creates a separate exercise with its own history. Only its grip width and style can be changed in a workout.</small><div class="plan-actions354">'+btn('Add separate exercise','createEquipmentExercise36()','primary')+'</div>'
+}
+function equipmentNewHeight36(){let h=$('newHeight36'),l=$('newHeightLabel36');if(h&&l){h.hidden=l.hidden=$('newEquip36').value!=='Cable'}}
+function selectEquipmentBase36(){let v=$('newEquipBase36').value;$('newEquipFields36').innerHTML=v===''?'':equipmentCreateFields36(Number(v))}
+function createEquipmentExercise36(){
+ let raw=$('newEquipBase36')?.value,e=raw===''?null:ex(Number(raw)),eq=$('newEquip36')?.value,g=guideFor35(e);
+ if(!e||!g||!Object.keys(g.formats).includes(eq))return alert('Choose an exercise and equipment.');
+ let height=e.mainName34==='Chest Fly'&&eq==='Cable'?($('newHeight36')?.value||'Unspecified'):'Unspecified',setup=clean34($('newSetup36')?.value),n={...JSON.parse(JSON.stringify(e)),id:nextId34(),equipment35:eq,cableHeight34:height,gripWidth34:'Unspecified',grip:'Unspecified',machineSetting:setup,customVariant34:'',photos:[],notes:'',archived:false,schema35:1,schema34:1};
+ if(!heights34.includes(height))return alert('Choose a listed cable height.');
+ for(let k of ['displayTitle36','before35','before34','muscleBefore33','classificationBefore04','difficulty351','energy','instructions','originalName','variation','parent'])delete n[k];
+ if(n.mainName34==='Chest Fly'){n.primary=eq==='Cable'&&height==='Low'?'Upper Chest':eq==='Cable'&&height==='High'?'Lower Chest':'Mid Chest';n.secondary='Front Delts'}
+ if(n.mainName34==='Seated Row'){n.primary='Lats, Rhomboids, Traps';n.secondary='Rear Delts, Biceps, Spinal Erectors'}
+ if(n.mainName34==='Leg Curl'){n.primary='Outer Hamstring, Inner Hamstrings';n.secondary='Upper Calf'}
+ if(S.lib.some(x=>mainKey34(x)===mainKey34(n)))return alert('This equipment exercise already exists. Search the library for it, or restore it if archived.');
+ n.name=displayName34(n);normalizeExercise33(n,false);S.lib.push(n);editId=n.id;editingMain34=mainKey34(n);filter='';save();render()
+}
+const exercisePageBefore36=exercises;
+exercises=function(){return exercisePageBefore36().replace('<h2>Exercises</h2>','<h2>Exercises</h2><details class="plan-control354"><summary>+ Add equipment exercise</summary><section class="plan-form354"><label for="newEquipBase36">Movement</label><select class="left-value352" id="newEquipBase36" onchange="selectEquipmentBase36()">'+opts([['','Choose a movement'],...equipmentAddChoices36().map(e=>[e.id,e.mainName34])],'')+'</select><div id="newEquipFields36"></div></section></details>').replace('Main exercises are listed once. Choose grip and setup when adding to a workout.','Each equipment and setup is a separate exercise. Choose grip width and style when applicable.')};
+const legacyDisplayName36=function(e){
+ // Standardized main → grip width → grip style; equipment follows grip.
+ let f=flags34(e),v=[e.mainName34||e.name];if(f.width)v.push(e.gripWidth34||'Unspecified');if(f.style)v.push(e.grip||'Unspecified');
+ if(e.equipment35&&e.equipment35!=='Unspecified')v.push(e.equipment35);
+ if(f.height&&(e.equipment35==='Cable'||e.equipment35==='Unspecified'||!e.equipment35))v.push(e.cableHeight34||'Unspecified');
+ return v.join(' — ')+(e.machineSetting?' · '+e.machineSetting:'')+(e.customVariant34?' · '+e.customVariant34:'')
+};
+
+const migrateBefore36=migrateBefore354;
+migrate=function(){equipmentCatalog36Ready=false;let newDisplay=displayName34;try{displayName34=legacyDisplayName36;migrateBefore36()}finally{displayName34=newDisplay;equipmentCatalog36Ready=true}let changed=false;for(let e of S.lib){let n=displayName34(e);if(e.name!==n){e.name=n;changed=true}}if(changed)save()};
+
+migrate();upgradeReview();ensureSchedule();if(!scheduled(date).includes(day)&&scheduled(date).length)day=scheduled(date)[0];render();</script></body></html>

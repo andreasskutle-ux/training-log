@@ -1,0 +1,147 @@
+TRAINING LOG V3.6 — COMPLETE CUMULATIVE UPGRADE
+================================================
+Install directly over V3.1 (or an intervening production release).
+No intermediate release is required. See INSTALL-V3.6.txt.
+
+IMPORTANT: DATA AND PRIVACY
+The app uses the original production browser storage key, trainingLogV1.
+Existing data is migrated in place when opening the same deployed app.
+This ZIP contains application files, not private meal or workout records.
+Always export a fresh backup before upgrading. A separate private
+migrated JSON can be used for recovery if needed; it reflects the supplied
+backup only, and importing it may replace newer records. Do not upload
+any backup JSON to GitHub Pages.
+Do not uninstall Training Log, change its URL or clear browser storage.
+
+V3.2 — WORKOUT AND NUTRITION QUALITY OF LIFE
+* One planned weight for the next session per exercise configuration,
+  not per set. Applied to future unchecked working sets after saving
+  the session; warm-up and completed sets remain intact.
+* Last-used weight memory retained.
+* Large progress-photo viewer with pinch zoom, pan, zoom controls and X.
+* Recipe calculator: ingredients, total and per-serving nutrients,
+  explicit save to food library.
+* Enter nutrition-label text, review and save. No AI label or photo parsing.
+* Serving conversion only where appropriate measurement data exists.
+
+V3.2.1–V3.2.2 — LIBRARY AND WORKOUT ORDER
+* Searchable exercise lists grouped by split, and sorted alphabetically.
+* Split-specific plan filters.
+* New workout exercise inserted after the last exercise with a checked
+  set (including warm-up); inserted first if none are completed.
+* Always-visible move arrows in workouts and split plans; the exercise
+  remains in view when moved, with existing set data intact.
+* Exercise/workout deletion and confirmations retained.
+
+V3.3 — MUSCLE CLASSIFICATION AND ANALYTICS
+* Common main muscle groups, including Back (traps, lats, rhomboids,
+  spinal erectors etc.), Chest, Shoulders, arms, legs and Core.
+* Separate named primary and secondary target muscles; terminology
+  includes Rear Delts and Spinal Erectors.
+* Weighted set equivalents: primary 1.0, secondary 0.5, no duplicate
+  contribution within a muscle group, warm-up sets excluded.
+  This is an approximation of muscle exposure, not a physiological measure.
+* Targeted-muscle drill-down and split group analytics retained.
+
+V3.4–V3.4.1 — CONSOLIDATED MOVEMENTS AND VARIATIONS
+* Show each main movement once in the library and workout picker.
+* Order by split, alphabetically by muscle group, then exercise name;
+  light-grey muscle-group tag on the right.
+* Choose grip width, grip style, cable height and machine setting
+  where applicable when adding a movement.
+* Exact setup histories remain separate; historical aliases and IDs
+  remain traceable. Unknown historical settings stay unspecified.
+* Corrected historical narrow/supinated Lat Pulldown classification,
+  triceps naming and Core classification for Oblique Cable Twists.
+
+V3.5 — FORM GUIDES AND EQUIPMENT
+* Main exercise families support appropriate equipment variants:
+  machines, dumbbells, barbells, cable, etc. depending on the movement.
+* Each equipment/grip/setup combination has separate load, history
+  and progression; analytics includes equipment filter.
+* Original consistent start/finish exercise diagrams and front/back
+  muscle maps; darker red = primary, lighter red = secondary.
+* 39 main guides for the supplied exercise catalog, with form and setup
+  notes, supported seating, core bracing, appropriate stance, controlled
+  stretch and contraction. Notes adapt to equipment where applicable.
+* Exercise details open from workout and library. Preview equipment
+  without modifying existing records. Old exercise photos retained.
+* ACE and Jeff Nippard technique references; Strength Level references
+  where available. No third-party illustrations copied. The diagrams
+  are schematic; target shading is qualitative.
+
+V3.5.1 — TECHNIQUE DIFFICULTY
+* Original four-level Beginner, Intermediate, Advanced, Expert indicator.
+* Workout, Split Plans and exercise guide; session shows highest
+  technique difficulty among its exercises.
+* User-editable rating for an exact configuration, with reset to default.
+* Difficulty reflects technique complexity, not intensity or experience.
+
+V3.5.2 — MOBILE DISPLAY
+* Embedded Lato regular, bold and italic, available offline.
+* Numeric/short-value boxes centered; workout names, exercise names,
+  long text, search and notes left aligned.
+* Extra space around the set actions and between buttons, with larger
+  touch targets and wrapping on small screens.
+
+V3.5.3 — TECHNIQUE DIFFICULTY CORRECTION
+* Incline dumbbell chest press: Beginner; dumbbell shoulder press:
+  Intermediate. Machine shoulder press: Beginner.
+* Reassessed all 42 movement guides and 121 advertised equipment
+  combinations: 87 Beginner, 33 Intermediate, 1 Advanced.
+* Common lifts are not Advanced solely because they are compound or
+  can be loaded heavily. Custom user ratings remain exactly as saved.
+* Existing workout/nutrition data is unchanged compared to V3.5.2;
+  direct V3.1 migration tests passed with old and latest supplied backups.
+
+V3.6 — CUSTOM SPLITS AND SIMPLIFIED EXERCISES
+* Replaces V3.5 equipment consolidation: each known equipment and fixed
+  setup is now its own exercise in library, picker and analytics.
+* Within a named exercise select only grip width/style where applicable.
+  Existing cable height/machine settings are fixed exercise identities.
+  Optional new equipment exercises can be added via the separate library
+  creation tool, rather than automatically cluttering the catalog.
+* No missing-setting labels in display names or exercise details. Blank
+  choices have clear optional prompts; historical missing values stay intact.
+* Custom named reusable split plans; blank, preset or copy existing.
+  Optional muscle filters in addition to Push/Pull/Legs category filters.
+* Independent seven-day schedule, multiple plans per day, rest days.
+* Combine any two or more plans into a named plan or one-off workout.
+* Archive/restore plans without deleting history; never renumber plan IDs.
+* Added space around plan, library and nutrition action rows.
+* Exact V3.5.3 data preservation except regenerated exercise display
+  names; both V3.1 migration tests passed. 52 distinct exercise
+  entries from the latest backup's 59 existing IDs. Physical mobile
+  testing remains outstanding.
+
+RETAINED V3.1 FEATURES
+Weekly and one-off workouts, combination days, duplication, deletion,
+warm-up sets without RIR, exercise detail modal, progression and
+increment tracking, nutrition food search, food library, one-off meals,
+goals, body and activity tracking, estimated calorie burn and progress
+photos. AI fitness assistant is deferred; cloud sync remains disabled.
+
+DIRECT MIGRATION VALIDATION
+Automated tests using exact V3.1 production code and both supplied
+backups passed. Latest supplied backup retained:
+  17 workout logs, 528 set records (336 completed working sets),
+  238 food log entries, 63 food library entries, 3 body records,
+  4 progress photos, 4 exercise-photo entries, 59 exercise IDs,
+  17 drafts, 5 split plans, 2 activity entries.
+All non-library fields compared exactly; library IDs and historical
+references, notes, photos and increments retained. Reopening the
+migrated backup is idempotent. All 39 current guides are available.
+All navigation tabs and key cumulative functions passed simulated-DOM
+checks. Live physical Android testing is still outstanding.
+
+ADDITIONAL POST-INSTALL CHECKS
+[ ] Compare current export before and after upgrade.
+[ ] Search and add an exercise; choose its equipment and grip.
+[ ] Mark sets done, add an exercise, check insertion and arrow scrolling.
+[ ] Enter one planned next-session weight, save, check next same variation.
+[ ] Verify photos open, zoom with fingers, pan and close.
+[ ] Check Back and targeted-muscle analytics, including secondary credit.
+[ ] Check food search, previous meal type, servings, recipes and labels.
+[ ] Confirm existing nutrition targets and meal history remain correct.
+[ ] Check Lato, left-aligned workout names, centered values and button gaps.
+[ ] Follow the full checklist in INSTALL-V3.6.txt.

@@ -1,0 +1,210 @@
+TRAINING LOG V3.5.3 — DEFAULT TECHNICAL DIFFICULTY RATINGS
+
+Editorial estimates for the built-in equipment options. These are not
+validated safety or fitness-level ratings; manual overrides are retained.
+
+Bent Over Row
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Smith machine: Intermediate
+
+Lat Pulldown
+  Cable: Beginner
+  Machine: Beginner
+
+Seated Row
+  Cable: Beginner
+  Machine: Beginner
+
+Face Pull
+  Cable: Beginner
+
+Biceps Curl
+  Barbell: Beginner
+  Dumbbells: Beginner
+  Cable: Beginner
+  Machine: Beginner
+
+Hammer Curl
+  Dumbbells: Beginner
+  Cable: Beginner
+
+Bench Press
+  Barbell: Intermediate
+  Dumbbells: Beginner
+  Machine: Beginner
+  Smith machine: Beginner
+
+Incline Chest Press
+  Barbell: Intermediate
+  Dumbbells: Beginner
+  Machine: Beginner
+  Smith machine: Beginner
+  Cable: Beginner
+
+Chest Fly
+  Cable: Beginner
+  Dumbbells: Beginner
+  Machine: Beginner
+
+Shoulder Press
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Machine: Beginner
+  Smith machine: Beginner
+
+Lateral Raise
+  Cable: Beginner
+  Dumbbells: Beginner
+  Machine: Beginner
+
+Triceps Pushdown
+  Cable: Beginner
+  Machine: Beginner
+
+Squat
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Smith machine: Intermediate
+  Machine: Beginner
+
+Romanian Deadlift
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Smith machine: Intermediate
+
+Leg Press
+  Machine: Beginner
+  45° sled: Beginner
+  Horizontal machine: Beginner
+
+Leg Curl
+  Seated machine: Beginner
+  Lying machine: Beginner
+  Machine: Beginner
+  Cable: Beginner
+
+Leg Extension
+  Machine: Beginner
+  Cable: Beginner
+
+Seated Calf Raise
+  Machine: Beginner
+  Dumbbells: Beginner
+  Barbell: Beginner
+
+Standing Calf Raise
+  Machine: Beginner
+  Dumbbells: Beginner
+  Barbell: Intermediate
+  Bodyweight: Beginner
+
+Pull Up
+  Bodyweight: Intermediate
+  Assisted machine: Intermediate
+  Weighted bodyweight: Intermediate
+
+Single Arm Row
+  Cable: Intermediate
+  Dumbbells: Intermediate
+  Machine: Beginner
+
+Chest Supported Row
+  Dumbbells: Beginner
+  Machine: Beginner
+  Cable: Beginner
+
+Reverse Fly
+  Machine: Beginner
+  Cable: Beginner
+  Dumbbells: Beginner
+
+Preacher Curl
+  Barbell: Beginner
+  Dumbbells: Beginner
+  Machine: Beginner
+  Cable: Beginner
+
+Incline Curl
+  Dumbbells: Beginner
+  Cable: Beginner
+
+Overhead Triceps Extension
+  Cable: Beginner
+  Dumbbells: Beginner
+  Barbell: Beginner
+  Machine: Beginner
+
+Dips
+  Bodyweight: Intermediate
+  Assisted machine: Intermediate
+  Weighted bodyweight: Intermediate
+
+Hip Thrust
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Machine: Beginner
+  Bodyweight: Beginner
+
+Plank
+  Bodyweight: Beginner
+
+Deadlift
+  Barbell: Intermediate
+  Dumbbells: Intermediate
+  Trap bar: Intermediate
+  Smith machine: Intermediate
+
+Bulgarian Split Squat
+  Dumbbells: Intermediate
+  Barbell: Advanced
+  Smith machine: Intermediate
+  Bodyweight: Intermediate
+
+Crunch
+  Cable: Beginner
+  Machine: Beginner
+  Bodyweight: Beginner
+
+Shrug
+  Barbell: Beginner
+  Dumbbells: Beginner
+  Smith machine: Beginner
+  Cable: Beginner
+  Machine: Beginner
+
+Rear Delt Pull
+  Cable: Beginner
+
+Front Raise
+  Dumbbells: Beginner
+  Cable: Beginner
+  Barbell: Beginner
+
+Pendlay Row
+  Barbell: Intermediate
+
+Diverting Lat Pulldown
+  Machine: Beginner
+
+Hip Adduction
+  Cable: Beginner
+  Machine: Beginner
+  Bodyweight: Beginner
+
+Oblique Cable Twists
+  Cable: Intermediate
+  Machine: Beginner
+
+Glute Extension
+  Machine: Beginner
+  Cable: Beginner
+  Bodyweight: Beginner
+
+Hammer Press
+  Machine: Beginner
+
+Leg Extension Single
+  Machine: Beginner
+  Cable: Beginner
+
