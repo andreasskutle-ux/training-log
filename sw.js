@@ -1,4 +1,4 @@
-const C='training-log-production-v360-01';
+const C='training-log-production-v361-01';
 const core=['./','./index.html','./pendlay-row.svg','./dumbbell-row.svg'];
 const optional=['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
